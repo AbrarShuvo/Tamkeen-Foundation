@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { ArchShape } from '@/components/brand/Arch';
-import TamkeenMark from '@/components/brand/TamkeenMark';
+import Image from 'next/image';
+import { withBasePath } from '@/lib/base-path';
 import { Container, SectionHeading } from '@/components/brand/ui';
 import { departments, pick } from '@/lib/brand-content';
 import type { Language } from '@/lib/translations';
@@ -11,9 +11,9 @@ export function DepartmentCards({ lang, linkToDetails = true }: { lang: Language
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {departments.items.map((item) => (
         <article key={item.id} id={linkToDetails ? undefined : item.id} className="flex scroll-mt-32 flex-col overflow-hidden rounded-[1.6rem] border border-line bg-ivory">
-          <div className={`relative flex h-48 items-end justify-center bg-gradient-to-br ${item.tone}`}>
-            <ArchShape className="absolute bottom-0 h-[82%] w-[50%]" fill="none" stroke="rgb(255 255 255 / 0.35)" strokeWidth={1} />
-            <TamkeenMark variant="white" withWord={false} className="relative mb-8 h-24 w-24" />
+          <div className={`relative h-48 overflow-hidden bg-gradient-to-br ${item.tone}`}>
+            <Image src={withBasePath(item.photo)} alt={pick(item.photoAlt, lang)} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-deep/35 to-transparent" />
           </div>
           <div className="flex flex-1 flex-col p-7">
             <h3 className="font-heading text-[1.45rem] font-bold text-ink">{pick(item.title, lang)}</h3>

@@ -107,10 +107,10 @@ export const departments = {
   title: { bn: 'শিক্ষার প্রতিটি ধাপে যত্নশীল পাঠ', en: 'Careful teaching at every stage' },
   more: { bn: 'বিস্তারিত', en: 'Details' },
   items: [
-    { id: 'nurani-nazera', tone: 'from-deep to-emerald', title: { bn: 'নূরানী ও নাজেরা', en: 'Nurani and Nazera' }, text: { bn: 'সহিহ তিলাওয়াত ও মাখরাজের মজবুত ভিত্তি।', en: 'A strong base in correct recitation and makharij.' } },
-    { id: 'hifz', tone: 'from-emerald to-teal', title: { bn: 'হিফজুল কুরআন', en: 'Hifzul Quran' }, text: { bn: 'অভিজ্ঞ শিক্ষকের তত্ত্বাবধানে হিফজ।', en: 'Memorising the Quran under experienced teachers.' } },
-    { id: 'kitab', tone: 'from-ink to-deep', title: { bn: 'কিতাব বিভাগ', en: 'Kitab department' }, text: { bn: 'আরবি ভাষা ও দ্বীনি কিতাবের পাঠ।', en: 'Arabic language and the study of classical Islamic texts.' } },
-    { id: 'general', tone: 'from-leaf to-[#4cb86e]', title: { bn: 'সাধারণ শিক্ষা', en: 'General education' }, text: { bn: 'বাংলা, ইংরেজি, গণিত ও বিজ্ঞান।', en: 'Bangla, English, maths and science.' } },
+    { id: 'nurani-nazera', photo: '/photos/departments/nurani-nazera.jpg', photoAlt: { bn: 'কাঠের ডেস্কে খোলা নূরানী কায়দা ও একটি কাঠি', en: "A beginner's Quran reading book open on a wooden desk" }, tone: 'from-deep to-emerald', title: { bn: 'নূরানী ও নাজেরা', en: 'Nurani and Nazera' }, text: { bn: 'সহিহ তিলাওয়াত ও মাখরাজের মজবুত ভিত্তি।', en: 'A strong base in correct recitation and makharij.' } },
+    { id: 'hifz', photo: '/photos/departments/hifz.jpg', photoAlt: { bn: 'কাঠের রেহালে রাখা কুরআন শরীফ', en: "A Quran resting on a carved wooden stand" }, tone: 'from-emerald to-teal', title: { bn: 'হিফজুল কুরআন', en: 'Hifzul Quran' }, text: { bn: 'অভিজ্ঞ শিক্ষকের তত্ত্বাবধানে হিফজ।', en: 'Memorising the Quran under experienced teachers.' } },
+    { id: 'kitab', photo: '/photos/departments/kitab.jpg', photoAlt: { bn: 'প্রদীপের পাশে সাজানো দ্বীনি কিতাব', en: "Classical Islamic books beside an oil lamp" }, tone: 'from-ink to-deep', title: { bn: 'কিতাব বিভাগ', en: 'Kitab department' }, text: { bn: 'আরবি ভাষা ও দ্বীনি কিতাবের পাঠ।', en: 'Arabic language and the study of classical Islamic texts.' } },
+    { id: 'general', photo: '/photos/departments/general.jpg', photoAlt: { bn: 'গ্লোব, খাতা ও রঙিন পেন্সিল রাখা পড়ার টেবিল', en: "A study desk with a globe, notebooks and coloured pencils" }, tone: 'from-leaf to-[#4cb86e]', title: { bn: 'সাধারণ শিক্ষা', en: 'General education' }, text: { bn: 'বাংলা, ইংরেজি, গণিত ও বিজ্ঞান।', en: 'Bangla, English, maths and science.' } },
   ],
 };
 
