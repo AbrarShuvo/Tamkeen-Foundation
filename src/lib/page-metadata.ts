@@ -1,22 +1,23 @@
 import type { Metadata } from 'next';
+import { absoluteUrl, withBasePath } from '@/lib/base-path';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
-  const url = siteUrl ? new URL(path, siteUrl) : undefined;
+  const url = absoluteUrl(path);
   return {
     title,
     description,
     alternates: url ? { canonical: url } : undefined,
     openGraph: {
       type: 'website',
-      siteName: 'Madrasatut Tamkeen',
+      siteName: 'Tamkeen Model Madrasa',
       locale: 'bn_BD',
       alternateLocale: ['en_US'],
       title,
       description,
       url,
+      images: [absoluteUrl('/photos/pagri-ceremony-stage.jpg') ?? withBasePath('/photos/pagri-ceremony-stage.jpg')],
     },
-    twitter: { card: 'summary', title, description },
+    twitter: { card: 'summary_large_image', title, description },
   };
 }

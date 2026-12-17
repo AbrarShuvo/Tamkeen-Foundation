@@ -1,9 +1,13 @@
 import type { MetadataRoute } from 'next';
+import { absoluteUrl } from '@/lib/base-path';
+
+// Written once at build time; the site is static.
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const sitemap = absoluteUrl('/sitemap.xml');
   return {
     rules: { userAgent: '*', allow: '/' },
-    ...(baseUrl ? { sitemap: new URL('/sitemap.xml', baseUrl).toString() } : {}),
+    ...(sitemap ? { sitemap } : {}),
   };
 }

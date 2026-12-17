@@ -1,7 +1,7 @@
 import InstitutionalPage from '@/components/InstitutionalPage';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata = pageMetadata('শিক্ষা কার্যক্রম', 'মাদরাসাতুত তামকীনের শিক্ষাদর্শন ও সম্ভাব্য শিক্ষা ক্ষেত্র; চালু কার্যক্রমের তথ্য যাচাইাধীন।', '/programs');
+export const metadata = pageMetadata('বিভাগসমূহ', 'নূরানী ও নাজেরা, হিফজুল কুরআন, কিতাব এবং সাধারণ শিক্ষা বিভাগ; সঙ্গে মাল্টিমিডিয়া ক্লাস, ইংলিশ ক্লাব ও সেমিনারের আধুনিক সংযোজন।', '/programs');
 
 export default function ProgramsPage() {
   return <InstitutionalPage page="programs" />;

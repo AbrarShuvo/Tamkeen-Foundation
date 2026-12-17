@@ -1,45 +1,31 @@
 # Content verification and launch checklist
 
-The site deliberately publishes only the institutional identity and mission supplied in the project brief. Review each item with the institution before changing its status or adding it to public content.
+The site publishes the brand, branches and plans confirmed by the owner. Details not yet confirmed are left as `null` and hidden on the live site. Review each item with the institution before changing its status or adding it to public content.
 
 ## Missing official details
 
 | Information | Current state | Needed before publication |
 | --- | --- | --- |
-| Campus network identity and rebranding | Pending verification | Confirm whether the two named institutions are part of Madrasatut Tamkeen, whether they are merging, and the approved master brand and campus names. |
-| Campus records | No public campus profiles | Confirm each campus name, city, area, full address, description, facilities, programs, phone, email and map URL. Add only after approval. |
-| Leadership | Role placeholders only | Approved names, titles, qualifications and photographs for founder, governing body, principal and academic leadership. |
-| Institutional history | Timeline placeholder | Confirmed dates and events with supporting source or approval. |
-| Statistics | All values shown as pending | Verified year founded, campus count, student count and teacher/staff count, with an “as of” date and source. |
-| Education programs | All categories are potential only | Confirm offered programs, class names, curriculum, board, certification, examination system, duration, teaching methods and assessment. |
-| Admission | General guidance only | Official process, eligibility, required documents, deadlines, fees, seat availability, selection and confirmation steps, and campus-specific details. |
-| News and events | No articles are published | Approved article title, category, date, author when known, bilingual copy and image rights. |
-| Foundation | Parent relationship and broad aim supplied; legal information pending | Approved governance, registration and legal status, initiatives, objectives and leadership. Do not add donation/payment claims without an approved system. |
-| Contact information | All values pending | Approved phone, email, office and campus addresses, map links and official social accounts. |
-| Brand assets | Text based Arabic mark remains | Supply approved logo files, usage rules, favicon and social sharing artwork if available. |
+| Name and brand | Confirmed by the owner (Dec 2026) | Name তামকীন মডেল মাদরাসা / Tamkeen Model Madrasa, parent Tamkeen Foundation, logo and colors from the brand identity sheet. |
+| Branches | Two verified branches shown | খিলগাঁও (Taltola, Khilgaon; formerly Rajdhani Sawtul Quran Madrasa) and রিয়াজবাগ (formerly Al-Latiful Khabir Cadet Madrasa). Addresses, phone numbers, departments and features come from each branch's 2025 admission posters (shared by the owner, Dec 17 2026); recheck them for 2027. Email and map links still needed. The office phone 01714-205771 is the number on both branches' posters. |
+| Departments | Four shown from the homepage design | Confirm which branch runs which department, class names, curriculum and certification. |
+| Planned additions | Shown as plans from the owner | Weekly multimedia class, monthly digital/AI and career seminar, monthly English club, talent spotting and competitions. Update wording once they start. |
+| Board | Roles only, no names | Add names only with approval. |
+| Admission | Steps are general; the academic year is hidden until set | Official year, eligibility, documents, deadlines and fees. |
+| Notices | Read from the office's Google Sheet (`NOTICES_CSV_URL`); a friendly empty message shows until it is set | The office adds rows to the sheet; nothing else is needed. |
+| Contact information | Phone 01714-205771 and office hours 8 AM – 5 PM confirmed; email hidden until set | Main Gmail, the closed day, Facebook and YouTube links, and exact Google Maps links for each branch (edit `officeFacts` in `src/lib/brand-content.ts` and `mapUrl` in `src/lib/site-data.ts`). Confirm 01714-205771 is on WhatsApp. |
+| Leadership, history, statistics | Not shown | Add only with a source and approval. |
 
-## Temporary imagery and placeholders
+## Photos
 
-- Homepage hero uses a representative Unsplash classroom image. The visible caption states that it is not an institutional photo. Replace it with approved school photography when supplied.
-- Campus directory displays a labeled photo placeholder; no campus photographs are available in the project.
-- Draft organization cards use the same labeled placeholder and are not represented as confirmed campuses.
-- Program and news templates use labeled placeholders unless an approved image is added.
-- Leadership names, history events, campus details, statistics, admission requirements, contact information, news and foundation governance have pending-state messaging rather than invented values.
-- No testimonials, campus counts, student counts, teacher counts, addresses, phone numbers, social URLs, deadlines or fees are published in the new public route content.
-
-## Unverified names supplied in the brief
-
-These appear only as draft organization candidates on `/campuses`:
-
-- রাজধানী সাওতুল কুরআন মাদ্রাসা — Rajdhani Sawtul Quran Madrasa
-- আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা — Al Latiful Khabir Cadet Madrasa
-
-Their final rebranding, merger status, relationship to the new master brand and locations remain unconfirmed. They are not campus profile records.
+- The six photos in `public/photos/` come from the owner and show the Sirat-un-Nabi 2025 programme and turban ceremony. They are real institutional photos, not stock images.
+- They show children's faces. Confirm guardians are fine with these appearing on the public site before it goes live.
+- Branch pages show department cards instead of a photo until branch photos are supplied.
 
 ## External integrations required
 
-- Admission and contact forms need an approved backend or email provider, privacy and data-retention rules, access controls, delivery and failure handling, and spam protection before real submissions are enabled. Current forms only validate locally in demo mode; they do not send or store entered values.
-- Configure `NEXT_PUBLIC_SITE_URL` to the institution’s approved public domain before deployment. Until then, canonical URLs are omitted and the production sitemap is empty.
+- Forms: without `WEB3FORMS_KEY` they open WhatsApp to the office with the filled-in details. With the key, they email the office through Web3Forms (which receives parents' details on its way to the inbox), with WhatsApp kept as a second button. A hidden honeypot box stops simple spam bots.
+- The site address and base path are filled in by the GitHub Pages workflow. When the domain is added under Settings > Pages, the next run uses it automatically.
 - Add official social account URLs and campus map URLs only after verification.
 - Structured data should be added after the public domain and factual institution name, address and contact data have been approved. No institutional address or registration claims are encoded now.
 - If external photo hosts are approved later, add only those hosts to the Next.js image allowlist. Prefer optimized local assets under `public/` for official photography.

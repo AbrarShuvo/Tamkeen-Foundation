@@ -1,4 +1,4 @@
-# Madrasatut Tamkeen
+# Tamkeen Model Madrasa (তামকীন মডেল মাদরাসা)
 
 A Bengali-first, bilingual institutional website built with Next.js App Router, React, TypeScript and Tailwind CSS. The emerald, warm-white and gold design is shared across the homepage and public routes. Institutional details that are not approved remain visibly marked as pending.
 
@@ -21,39 +21,41 @@ Open [http://localhost:3000](http://localhost:3000). The development server uses
 ```bash
 npm run lint
 npx tsc --noEmit
-npm run build
-npm run start
+npm run build   # writes the static site to out/
 ```
 
-## Environment variables
+The site is a static export (`output: 'export'`), so any static host can serve the `out` folder.
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production deployment | Public origin such as `https://your-approved-domain.example`; used for canonical URLs, Open Graph URLs, robots sitemap reference and sitemap entries. Do not deploy with an example or localhost value. |
+## Publishing on GitHub Pages
 
-Without this variable, canonical URLs are omitted. The development sitemap uses `http://localhost:3000`; a production sitemap is empty until a public origin is configured.
+`.github/workflows/deploy-pages.yml` builds and publishes the site on every push to `main`. GitHub Pages must be set to **Source: GitHub Actions** (Settings > Pages). The workflow fills in the base path and the site address itself, so the same setup works on `abrarshuvo.github.io/Tamkeen-Foundation` and, later, on the madrasa's own domain once it is added under Settings > Pages > Custom domain.
 
-## Content and forms
+## Settings (Settings > Secrets and variables > Actions > Variables)
 
-Editable institutional records and their verification statuses are in `src/lib/site-data.ts`. Public campus profiles are limited to records with `status: 'verified'`; news pages are limited to `status: 'published'`. The two organization names on the campus directory are draft candidates only. Their relationship to the new campus network is still unconfirmed.
+| Variable | Purpose |
+| --- | --- |
+| `WEB3FORMS_KEY` | Access key from web3forms.com, made with the office Gmail. With it, the admission and contact forms email the office. Without it, they open WhatsApp to the office number instead. |
+| `NOTICES_CSV_URL` | The notice board's Google Sheet, published as CSV (File > Share > Publish to web > CSV). Columns: `date` (YYYY-MM-DD), `title_bn`, `details_bn`, `title_en`, `details_en`. The site reads it in the visitor's browser, so new rows show without a rebuild. |
 
-Admission and contact forms currently validate in the browser in demo mode. They do not transmit or store submissions. A secure backend or approved email service, spam controls, privacy notice and operational error handling are needed before accepting real inquiries.
+After changing a variable, run the workflow again (Actions > Publish website > Run workflow).
 
-See [CONTENT-VERIFICATION.md](CONTENT-VERIFICATION.md) for all pending details, temporary imagery and integration requirements.
+For local work the same values go in `.env.local` as `NEXT_PUBLIC_WEB3FORMS_KEY`, `NEXT_PUBLIC_NOTICES_CSV_URL`, and optionally `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`.
+
+## Content
+
+Branch details are in `src/lib/site-data.ts`; office facts, departments and the bilingual home page text are in `src/lib/brand-content.ts`; phone, WhatsApp and the two keys above are wired in `src/lib/contact-settings.ts`. A fact left as `null` is hidden on the site until it is filled in.
+
+See [CONTENT-VERIFICATION.md](CONTENT-VERIFICATION.md) for details still to confirm.
 
 ## Main routes
 
-- `/` — homepage
-- `/about` — institutional profile
-- `/programs` — educational aims and potential program areas
-- `/campuses` — verified campus directory and pending organization names
-- `/campuses/[slug]` — detail template for verified campus records
-- `/admission` — general guidance and demo inquiry form
-- `/news` — approved news listing, search and category filters
-- `/news/[slug]` — published article template
-- `/foundation` — parent organization profile
-- `/contact` — pending contact details and demo form
-- `/sitemap.xml` and `/robots.txt` — crawler metadata
+- `/` home
+- `/about`, `/programs`, `/foundation`
+- `/campuses` and `/campuses/khilgaon`, `/campuses/riazbag`
+- `/admission` with the admission enquiry form
+- `/news` notice board
+- `/contact` with branch call, WhatsApp and map buttons, and the contact form
+- `/sitemap.xml` and `/robots.txt`
 
 ## Project checks
 

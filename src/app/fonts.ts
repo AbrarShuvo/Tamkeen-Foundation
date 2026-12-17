@@ -1,24 +1,32 @@
-import { Inter, Noto_Sans_Bengali, Noto_Naskh_Arabic } from 'next/font/google';
+import { Hind_Siliguri, Manrope, Noto_Naskh_Arabic, Noto_Serif_Bengali } from 'next/font/google';
 
-export const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
+// Final brand type: Noto Serif Bengali (headings), Hind Siliguri (body), Manrope (English labels).
+export const notoSerifBengali = Noto_Serif_Bengali({
+  subsets: ['bengali', 'latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-serif-bengali',
   display: 'swap',
 });
 
-export const notoSansBengali = Noto_Sans_Bengali({
-  subsets: ['bengali'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-bengali',
+export const hindSiliguri = Hind_Siliguri({
+  subsets: ['bengali', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-hind',
+  display: 'swap',
+});
+
+export const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-manrope',
   display: 'swap',
 });
 
 export const notoNaskhArabic = Noto_Naskh_Arabic({
   subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-arabic',
+  weight: ['400', '600', '700'],
+  variable: '--font-naskh',
   display: 'swap',
 });
 
-export const fontBengali = notoSansBengali.style;
-export const fontArabic = notoNaskhArabic.style;
+export const fontVariables = [notoSerifBengali.variable, hindSiliguri.variable, manrope.variable, notoNaskhArabic.variable].join(' ');

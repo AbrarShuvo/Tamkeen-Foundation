@@ -1,15 +1,14 @@
 import type { MetadataRoute } from 'next';
-import { publicCampuses, publishedNews } from '@/lib/site-data';
+import { absoluteUrl } from '@/lib/base-path';
+import { publicCampuses } from '@/lib/site-data';
 
-const productionUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const baseUrl = productionUrl ?? (process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : null);
+// Written once at build time; the site is static.
+export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!baseUrl) return [];
-  const routes = ['', '/about', '/programs', '/campuses', '/admission', '/news', '/foundation', '/contact'];
-  return [
-    ...routes.map((route) => ({ url: new URL(route, baseUrl).toString(), changeFrequency: 'monthly' as const })),
-    ...publicCampuses.map((campus) => ({ url: new URL(`/campuses/${campus.slug}`, baseUrl).toString(), changeFrequency: 'monthly' as const })),
-    ...publishedNews.map((article) => ({ url: new URL(`/news/${article.slug}`, baseUrl).toString(), lastModified: new Date(article.publishedAt) })),
-  ];
+  const routes = ['/', '/about', '/programs', '/campuses', ...publicCampuses.map((campus) => `/campuses/${campus.slug}`), '/admission', '/news', '/foundation', '/contact'];
+  return routes.flatMap((route) => {
+    const url = absoluteUrl(route);
+    return url ? [{ url, changeFrequency: 'monthly' as const }] : [];
+  });
 }

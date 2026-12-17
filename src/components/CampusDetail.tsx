@@ -1,54 +1,81 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, Check, Mail, MapPin, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
+import ClosingCta from '@/components/ClosingCta';
+import ContactButtons from '@/components/ContactButtons';
+import PageHero from '@/components/PageHero';
+import PhoneLinks from '@/components/PhoneLinks';
+import { ButtonLink, Container, Eyebrow } from '@/components/brand/ui';
 import { useLanguage } from '@/components/LanguageProvider';
-import PhotoPlaceholder from '@/components/PhotoPlaceholder';
-import { siteCopy } from '@/lib/site-copy';
+import { fact, known, pick } from '@/lib/brand-content';
+import { campusPage, pageHeroes } from '@/lib/page-content';
 import type { CampusProfile } from '@/lib/site-data';
+import { withBasePath } from '@/lib/base-path';
 
 export default function CampusDetail({ campus }: { campus: CampusProfile }) {
   const { lang } = useLanguage();
-  const bengali = lang === 'bn';
-  const name = bengali ? campus.name : campus.nameEn;
-  const t = siteCopy[lang];
-  const mapUrl = campus.mapUrl?.startsWith('https://') ? campus.mapUrl : null;
+  const bn = lang === 'bn';
+  const name = bn ? campus.name : campus.nameEn;
+  const place = [bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ');
+  const former = bn ? campus.formerName : campus.formerNameEn;
+  const rows: { icon: typeof MapPin; label: string; value: ReactNode }[] = [
+    { icon: MapPin, label: bn ? 'ঠিকানা' : 'Address', value: (bn ? campus.address : campus.addressEn) ?? fact('address', lang) },
+    { icon: Phone, label: bn ? 'ফোন' : 'Phone', value: <PhoneLinks phones={campus.phones} fallback={fact('phone', lang)} /> },
+    ...(campus.email ?? known('email', lang) ? [{ icon: Mail, label: bn ? 'ইমেইল' : 'Email', value: campus.email ?? known('email', lang) }] : []),
+  ];
   return (
-    <main id="main-content" className="mx-auto min-h-screen max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8">
-      <nav aria-label={bengali ? 'ব্রেডক্রাম্ব' : 'Breadcrumb'} className="mb-6 text-xs text-stone-500">
-        <Link href="/" className="hover:text-emerald-800">{t.common.home}</Link><span aria-hidden="true" className="mx-2">/</span><Link href="/campuses" className="hover:text-emerald-800">{t.campuses.title}</Link><span aria-hidden="true" className="mx-2">/</span><span aria-current="page">{name}</span>
-      </nav>
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div>
-          <p className="font-bengali text-xs font-semibold uppercase tracking-[0.18em] text-[#96733a]">{bengali ? 'যাচাইকৃত ক্যাম্পাস' : 'Verified campus'}</p>
-          <h1 className="mt-3 font-bengali text-3xl font-bold text-emerald-950 sm:text-4xl">{name}</h1>
-          {campus.area || campus.city ? <p className="mt-4 flex items-center gap-2 font-bengali text-stone-600"><MapPin aria-hidden="true" className="h-4 w-4" />{[campus.area, campus.city].filter(Boolean).join(', ')}</p> : null}
-          {campus.description ? <p className="mt-5 font-bengali text-base leading-8 text-stone-600">{campus.description}</p> : null}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/admission" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-emerald-950 px-5 py-3 font-bengali text-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700">{t.common.admission}<ArrowRight aria-hidden="true" className="h-4 w-4" /></Link>
-            <Link href="/campuses" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-stone-300 px-5 py-3 font-bengali text-sm font-semibold text-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"><ArrowLeft aria-hidden="true" className="h-4 w-4" />{t.common.back}</Link>
+    <main id="main-content">
+      <PageHero lang={lang} eyebrow={name} title={name} intro={former ? (bn ? `পূর্বনাম: ${former}। ${place}` : `Formerly ${former}. ${place}`) : place} crumbs={[{ href: '/campuses', label: pick(pageHeroes.campuses.eyebrow, lang) }]} />
+      <section className="py-16 sm:py-20">
+        <Container className="grid gap-8 lg:grid-cols-2 lg:items-start">
+          <div className="rounded-[1.6rem] border border-line bg-white p-7 sm:p-8">
+            <h2 className="font-heading text-2xl font-bold text-ink">{pick(campusPage.contactTitle, lang)}</h2>
+            <ul className="mt-6 space-y-5">
+              {rows.map(({ icon: Icon, label, value }) => (
+                <li key={label} className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-mint text-emerald"><Icon aria-hidden="true" className="h-5 w-5" /></span>
+                  <span><span className="block text-sm text-muted">{label}</span><span className="block font-semibold leading-7 text-ink">{value}</span></span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7"><ContactButtons campus={campus} lang={lang} /></div>
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-6">
+              <ButtonLink href="/admission" arrow>{bn ? 'ভর্তি তথ্য' : 'Admission info'}</ButtonLink>
+              <ButtonLink href="/campuses" variant="outline"><ArrowLeft aria-hidden="true" className="h-4 w-4" />{pick(campusPage.back, lang)}</ButtonLink>
+            </div>
           </div>
-        </div>
-        <div className="overflow-hidden rounded-[2rem] border border-stone-200 bg-white shadow-sm">
-          {campus.image ? <Image src={campus.image} alt={bengali ? `${name} ক্যাম্পাস` : `${name} campus`} width={1200} height={800} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[4/3] w-full object-cover" priority /> : <PhotoPlaceholder lang={lang} className="aspect-[4/3] w-full" />}
-        </div>
-      </div>
-
-      {campus.gallery.length > 0 ? <section className="mt-12" aria-label={bengali ? 'ক্যাম্পাসের ছবি' : 'Campus gallery'}><h2 className="mb-5 font-bengali text-2xl font-bold text-emerald-950">{bengali ? 'ক্যাম্পাসের ছবি' : 'Campus gallery'}</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{campus.gallery.map((src) => <Image key={src} src={src} alt={bengali ? `${name} ক্যাম্পাসের ছবি` : `Photo of ${name} campus`} width={900} height={600} sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className="aspect-[3/2] w-full rounded-2xl object-cover" />)}</div></section> : null}
-
-      {campus.facilities.length > 0 ? <section className="mt-12"><h2 className="mb-5 font-bengali text-2xl font-bold text-emerald-950">{bengali ? 'সুবিধাসমূহ' : 'Facilities'}</h2><ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{campus.facilities.map((facility) => <li key={facility} className="rounded-xl border border-stone-200 bg-white p-4 font-bengali text-sm">{facility}</li>)}</ul></section> : null}
-
-      <section className="mt-12 rounded-3xl border border-stone-200 bg-white p-6 sm:p-8">
-        <h2 className="font-bengali text-2xl font-bold text-emerald-950">{bengali ? 'যোগাযোগ ও অবস্থান' : 'Contact and location'}</h2>
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-4 text-sm">
-          {campus.address ? <p className="flex items-start gap-2 font-bengali text-stone-700"><MapPin aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-emerald-800" />{campus.address}</p> : null}
-          {campus.phone ? <a href={`tel:${campus.phone}`} className="flex items-center gap-2 text-emerald-900"><Phone aria-hidden="true" className="h-4 w-4" />{campus.phone}</a> : null}
-          {campus.email ? <a href={`mailto:${campus.email}`} className="flex items-center gap-2 text-emerald-900"><Mail aria-hidden="true" className="h-4 w-4" />{campus.email}</a> : null}
-          {mapUrl ? <a href={mapUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-emerald-900">{bengali ? 'মানচিত্র খুলুন' : 'Open map'}<ArrowRight aria-hidden="true" className="h-4 w-4" /></a> : null}
-        </div>
-        {!campus.address && !campus.phone && !campus.email && !mapUrl ? <p className="mt-3 font-bengali text-sm text-stone-600">{t.common.pendingDetail}</p> : null}
+          {campus.image ? (
+            <Image src={withBasePath(campus.image)} alt={bn ? `${name}-এর ছবি` : `Photo of ${name}`} width={1200} height={800} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" priority />
+          ) : (
+            <div className="rounded-[1.6rem] bg-mint/70 p-7 sm:p-8">
+              <h2 className="font-heading text-2xl font-bold text-ink">{pick(campusPage.departmentsTitle, lang)}</h2>
+              <ul className="mt-6 space-y-3">
+                {campus.departments.map((item) => (
+                  <li key={item.en} className="rounded-2xl bg-white px-5 py-4 font-semibold leading-7 text-ink">{pick(item, lang)}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Container>
       </section>
+      {campus.features.length ? (
+        <section className="bg-sand/70 py-16 sm:py-20">
+          <Container>
+            <Eyebrow>{bn ? 'এই শাখায় যা পাবেন' : 'What this branch offers'}</Eyebrow>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {campus.features.map((item) => (
+                <li key={item.en} className="flex items-start gap-3 rounded-[1.2rem] border border-line bg-white p-5 leading-7 text-ink">
+                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald text-white"><Check aria-hidden="true" className="h-3.5 w-3.5" /></span>
+                  {pick(item, lang)}
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      ) : null}
+      <div className="pt-20 sm:pt-28"><ClosingCta lang={lang} /></div>
     </main>
   );
 }
