@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 650" fill="none">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 62c-34 55-51 112-51 170 0 39 17 76 51 111 34-35 51-72 51-111 0-58-17-115-51-170Z" fill="#075B46"/>
+    <path d="M280 342V174" stroke="#F8F6F0" stroke-width="8"/>
+    <circle cx="280" cy="178" r="8" fill="#C79A3B"/>
+    <path d="M117 349c54-32 108-29 163 7 55-36 109-39 163-7v62c-54-28-108-25-163 11-55-36-109-39-163-11v-62Z" fill="#F8F6F0" stroke="#075B46" stroke-width="12"/>
+    <path d="M117 349c54-32 108-29 163 7m0 0c55-36 109-39 163-7M280 356v66" stroke="#075B46" stroke-width="9"/>
+    <path d="M280 26l9 15-9 15-9-15 9-15Z" fill="#C79A3B"/>
+  </g>
+  <text x="280" y="485" text-anchor="middle" fill="#063F33" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="44" font-weight="700">তামকীন মডেল মাদ্রাসা</text>
+  <path d="M145 512h270" stroke="#C79A3B" stroke-width="2"/>
+  <text x="280" y="554" text-anchor="middle" fill="#075B46" font-family="Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="4">TAMKEEN MODEL MADRASA</text>
+</svg>

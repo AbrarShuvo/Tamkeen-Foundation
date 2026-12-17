@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Madrasatut Tamkeen
 
-## Getting Started
+A Bengali-first, bilingual institutional website built with Next.js App Router, React, TypeScript and Tailwind CSS. The emerald, warm-white and gold design is shared across the homepage and public routes. Institutional details that are not approved remain visibly marked as pending.
 
-First, run the development server:
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Install and run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The development server uses Next.js with Turbopack.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm run start
+```
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Production deployment | Public origin such as `https://your-approved-domain.example`; used for canonical URLs, Open Graph URLs, robots sitemap reference and sitemap entries. Do not deploy with an example or localhost value. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without this variable, canonical URLs are omitted. The development sitemap uses `http://localhost:3000`; a production sitemap is empty until a public origin is configured.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Content and forms
 
-## Deploy on Vercel
+Editable institutional records and their verification statuses are in `src/lib/site-data.ts`. Public campus profiles are limited to records with `status: 'verified'`; news pages are limited to `status: 'published'`. The two organization names on the campus directory are draft candidates only. Their relationship to the new campus network is still unconfirmed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Admission and contact forms currently validate in the browser in demo mode. They do not transmit or store submissions. A secure backend or approved email service, spam controls, privacy notice and operational error handling are needed before accepting real inquiries.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [CONTENT-VERIFICATION.md](CONTENT-VERIFICATION.md) for all pending details, temporary imagery and integration requirements.
+
+## Main routes
+
+- `/` — homepage
+- `/about` — institutional profile
+- `/programs` — educational aims and potential program areas
+- `/campuses` — verified campus directory and pending organization names
+- `/campuses/[slug]` — detail template for verified campus records
+- `/admission` — general guidance and demo inquiry form
+- `/news` — approved news listing, search and category filters
+- `/news/[slug]` — published article template
+- `/foundation` — parent organization profile
+- `/contact` — pending contact details and demo form
+- `/sitemap.xml` and `/robots.txt` — crawler metadata
+
+## Project checks
+
+`npm run lint` runs ESLint. `npx tsc --noEmit` runs the TypeScript check. `npm run build` creates the production build.

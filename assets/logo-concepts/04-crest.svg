@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 900" fill="none">
+  <g transform="translate(0,-40)">
+  <path d="M340 34c74 79 165 107 251 124v276c0 123-97 220-251 310-154-90-251-187-251-310V158C175 141 266 113 340 34Z" fill="#075B46"/>
+  <path d="M340 66c69 68 151 95 220 109v258c0 105-83 190-220 272-137-82-220-167-220-272V175c69-14 151-41 220-109Z" stroke="#C79A3B" stroke-width="5"/>
+  <path d="M340 91c63 61 132 84 196 98v241c0 89-70 163-196 240-126-77-196-151-196-240V189c64-14 133-37 196-98Z" stroke="#8BC34A" stroke-width="3"/>
+  <path d="M340 135l12 19-12 19-12-19 12-19Z" fill="#C79A3B"/>
+  <text x="340" y="300" text-anchor="middle" direction="rtl" unicode-bidi="bidi-override" fill="#FFFEFB" font-family="Nirmala UI, Noto Naskh Arabic, serif" font-size="84" font-weight="600">تمكين</text>
+  <path d="M230 355c38-24 75-22 110 5 35-27 72-29 110-5v48c-38-21-75-19-110 8-35-27-72-29-110-8v-48Z" fill="#FFFEFB"/>
+  <path d="M340 360v86" stroke="#C79A3B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M340 449l-12-23 12-40 12 40-12 23Z" fill="#C79A3B"/>
+  </g>
+  <text x="340" y="790" text-anchor="middle" fill="#063F33" font-family="Nirmala UI, Noto Sans Bengali, sans-serif" font-size="38" font-weight="700">তামকীন মডেল মাদ্রাসা</text>
+  <path d="M195 816h290" stroke="#C79A3B" stroke-width="2"/>
+  <text x="340" y="854" text-anchor="middle" fill="#075B46" font-family="Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="4">TAMKEEN MODEL MADRASA</text>
+</svg>
