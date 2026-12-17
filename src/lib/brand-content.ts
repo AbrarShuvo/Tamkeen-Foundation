@@ -38,7 +38,15 @@ export const placeholders = {
   website: { bn: '[ওয়েবসাইট]', en: '[website]' },
 } satisfies Record<keyof typeof officeFacts, Localized>;
 
-export const fact = (key: keyof typeof officeFacts, lang: Language) => officeFacts[key] ?? placeholders[key][lang];
+// Confirmed by the owner, Dec 17 2026.
+const localizedFacts: Partial<Record<keyof typeof officeFacts, Localized>> = {
+  officeHours: { bn: 'সকাল ৮টা – বিকেল ৫টা', en: '8 AM – 5 PM' },
+};
+
+export const fact = (key: keyof typeof officeFacts, lang: Language) => {
+  const localized = localizedFacts[key];
+  return localized ? pick(localized, lang) : officeFacts[key] ?? placeholders[key][lang];
+};
 
 export const navItems = [
   { href: '/', label: { bn: 'হোম', en: 'Home' } },
