@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Suspense } from 'react';
 import AnnouncementBar from '@/components/AnnouncementBar';
 import Navigation from '@/components/Navigation';
+import FloatingContact from '@/components/FloatingContact';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/components/LanguageProvider';
 
@@ -18,6 +19,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
       </Suspense>
       {children}
       <Footer lang={lang} />
+      <FloatingContact lang={lang} />
     </>
   );
 }

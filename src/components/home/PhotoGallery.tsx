@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Container, SectionHeading } from '@/components/brand/ui';
 import { gallery, pick } from '@/lib/brand-content';
 import type { Language } from '@/lib/translations';
+import { withBasePath } from '@/lib/base-path';
 
 export function GalleryGrid({ lang, count = 5 }: { lang: Language; count?: number }) {
   const photos = gallery.photos.slice(0, count);
@@ -10,7 +11,7 @@ export function GalleryGrid({ lang, count = 5 }: { lang: Language; count?: numbe
       {photos.map((photo, index) => (
         <figure key={photo.src} className={`overflow-hidden rounded-2xl bg-mint ${index === 0 ? 'col-span-2 lg:row-span-2' : ''}`}>
           <Image
-            src={photo.src}
+            src={withBasePath(photo.src)}
             alt={pick(photo.alt, lang)}
             width={photo.width}
             height={photo.height}

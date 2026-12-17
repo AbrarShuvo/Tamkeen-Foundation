@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import type { ReactNode } from 'react';
-import { Clock, Mail, MapPin, Phone, Users } from 'lucide-react';
+import { Clock, Mail, MessageCircle, MapPin, Phone, Users } from 'lucide-react';
 import ClosingCta from '@/components/ClosingCta';
+import ContactButtons from '@/components/ContactButtons';
 import FaqList from '@/components/FaqList';
 import InquiryForm from '@/components/InquiryForm';
-import NewsCatalog from '@/components/NewsCatalog';
+import NoticeList from '@/components/NoticeList';
 import PageHero from '@/components/PageHero';
 import PhoneLinks from '@/components/PhoneLinks';
 import { Container, Eyebrow } from '@/components/brand/ui';
@@ -18,11 +19,12 @@ import { GalleryGrid } from '@/components/home/PhotoGallery';
 import { ValueCards } from '@/components/home/ValuesSection';
 import VerseBlock from '@/components/home/VerseBlock';
 import { useLanguage } from '@/components/LanguageProvider';
-import { board, fact, pick } from '@/lib/brand-content';
+import { board, fact, known, pick } from '@/lib/brand-content';
 import { aboutPage, admissionPage, campusPage, contactPage, foundationPage, pageHeroes, programsPage } from '@/lib/page-content';
 import { publicCampuses } from '@/lib/site-data';
 import { siteCopy } from '@/lib/site-copy';
 import type { Language } from '@/lib/translations';
+import { withBasePath } from '@/lib/base-path';
 
 export type InstitutionalPageKey = 'about' | 'programs' | 'campuses' | 'admission' | 'news' | 'foundation' | 'contact';
 
@@ -87,7 +89,7 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
                 {aboutPage.identity.map((paragraph) => <p key={paragraph.en}>{pick(paragraph, lang)}</p>)}
               </div>
             </div>
-            <Image src="/photos/pagri-ceremony-stage.jpg" alt={bn ? 'পাগড়ী প্রদান অনুষ্ঠানে এক শিক্ষার্থী' : 'A student at the turban ceremony'} width={1600} height={900} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[16/11] w-full rounded-[2rem] object-cover" priority />
+            <Image src={withBasePath('/photos/pagri-ceremony-stage.jpg')} alt={bn ? 'পাগড়ী প্রদান অনুষ্ঠানে এক শিক্ষার্থী' : 'A student at the turban ceremony'} width={1600} height={900} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[16/11] w-full rounded-[2rem] object-cover" priority />
           </Container>
         </section>
         <Block title={pick(aboutPage.valuesTitle, lang)} className="bg-sand/70"><ValueCards lang={lang} /></Block>
@@ -168,7 +170,7 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
     return (
       <main id="main-content">
         {hero}
-        <section className="py-16 sm:py-20"><Container><NewsCatalog lang={lang} /></Container></section>
+        <section className="pb-16 pt-6 sm:pb-20 sm:pt-8"><Container><div className="max-w-4xl"><NoticeList lang={lang} full /></div></Container></section>
       </main>
     );
   }
@@ -191,7 +193,7 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
 
   const contactCards = [
     { icon: Phone, title: pick(contactPage.phoneTitle, lang), value: fact('phone', lang) },
-    { icon: Mail, title: pick(contactPage.emailTitle, lang), value: fact('email', lang) },
+    ...(known('email', lang) ? [{ icon: Mail, title: pick(contactPage.emailTitle, lang), value: known('email', lang) }] : [{ icon: MessageCircle, title: 'WhatsApp', value: fact('phone', lang) }]),
     { icon: Clock, title: pick(contactPage.hoursTitle, lang), value: fact('officeHours', lang) },
   ];
   return (
@@ -214,6 +216,7 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
                 <p className="font-heading text-lg font-bold text-ink">{bn ? campus.name : campus.nameEn}</p>
                 <p className="mt-2 flex items-start gap-2 leading-7 text-body"><MapPin aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-gold" />{(bn ? campus.address : campus.addressEn) ?? [bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ')}</p>
                 <p className="mt-1 text-muted">{bn ? 'ফোন' : 'Phone'}: <PhoneLinks phones={campus.phones} fallback={fact('phone', lang)} /></p>
+                <div className="mt-5"><ContactButtons campus={campus} lang={lang} /></div>
               </li>
             ))}
           </ul>

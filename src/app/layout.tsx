@@ -3,11 +3,12 @@ import "./globals.css";
 import { fontVariables } from "./fonts";
 import { LanguageProvider } from '@/components/LanguageProvider';
 import SiteFrame from '@/components/SiteFrame';
+import { absoluteUrl, siteUrl, withBasePath } from '@/lib/base-path';
 
 const description = 'কুরআন-সুন্নাহর আলোয় ইলম, ঈমান ও চরিত্রে গড়ে উঠুক আগামী প্রজন্ম। তামকীন ফাউন্ডেশনের একটি প্রতিষ্ঠান।';
 
 export const metadata: Metadata = {
-  metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
+  metadataBase: siteUrl ? new URL(`${siteUrl}/`) : undefined,
   title: {
     default: "তামকীন মডেল মাদরাসা | Tamkeen Model Madrasa",
     template: "%s | Tamkeen Model Madrasa"
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     alternateLocale: ['en_US'],
     title: 'তামকীন মডেল মাদরাসা | Tamkeen Model Madrasa',
     description,
-    images: [{ url: '/photos/pagri-ceremony-stage.jpg', width: 1600, height: 900, alt: 'তামকীনের পাগড়ী প্রদান অনুষ্ঠান' }],
+    images: [{ url: absoluteUrl('/photos/pagri-ceremony-stage.jpg') ?? withBasePath('/photos/pagri-ceremony-stage.jpg'), width: 1600, height: 900, alt: 'তামকীনের পাগড়ী প্রদান অনুষ্ঠান' }],
   },
   twitter: {
     card: 'summary_large_image',

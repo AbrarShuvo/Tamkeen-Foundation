@@ -1,6 +1,6 @@
 # Content verification and launch checklist
 
-The site publishes the brand, branches and plans confirmed by the owner, with bracketed placeholders for anything not yet confirmed. Review each item with the institution before changing its status or adding it to public content.
+The site publishes the brand, branches and plans confirmed by the owner. Details not yet confirmed are left as `null` and hidden on the live site. Review each item with the institution before changing its status or adding it to public content.
 
 ## Missing official details
 
@@ -11,9 +11,9 @@ The site publishes the brand, branches and plans confirmed by the owner, with br
 | Departments | Four shown from the homepage design | Confirm which branch runs which department, class names, curriculum and certification. |
 | Planned additions | Shown as plans from the owner | Weekly multimedia class, monthly digital/AI and career seminar, monthly English club, talent spotting and competitions. Update wording once they start. |
 | Board | Roles only, no names | Add names only with approval. |
-| Admission | Steps are general; academic year is a placeholder | Official year, eligibility, documents, deadlines and fees. |
-| Notices | Three sample rows on the homepage, clearly marked as placeholders; none published | Approved notices with date and bilingual copy. |
-| Contact information | All values are bracketed placeholders like [মোবাইল] | Approved phone, email, office hours, addresses and social links (edit `officeFacts` in `src/lib/brand-content.ts`). |
+| Admission | Steps are general; the academic year is hidden until set | Official year, eligibility, documents, deadlines and fees. |
+| Notices | Read from the office's Google Sheet (`NOTICES_CSV_URL`); a friendly empty message shows until it is set | The office adds rows to the sheet; nothing else is needed. |
+| Contact information | Phone 01714-205771 and office hours 8 AM – 5 PM confirmed; email hidden until set | Main Gmail, the closed day, Facebook and YouTube links, and exact Google Maps links for each branch (edit `officeFacts` in `src/lib/brand-content.ts` and `mapUrl` in `src/lib/site-data.ts`). Confirm 01714-205771 is on WhatsApp. |
 | Leadership, history, statistics | Not shown | Add only with a source and approval. |
 
 ## Photos
@@ -24,8 +24,8 @@ The site publishes the brand, branches and plans confirmed by the owner, with br
 
 ## External integrations required
 
-- Admission and contact forms need an approved backend or email provider, privacy and data-retention rules, access controls, delivery and failure handling, and spam protection before real submissions are enabled. Current forms only validate locally in demo mode; they do not send or store entered values.
-- Configure `NEXT_PUBLIC_SITE_URL` to the institution’s approved public domain before deployment. Until then, canonical URLs are omitted and the production sitemap is empty.
+- Forms: without `WEB3FORMS_KEY` they open WhatsApp to the office with the filled-in details. With the key, they email the office through Web3Forms (which receives parents' details on its way to the inbox), with WhatsApp kept as a second button. A hidden honeypot box stops simple spam bots.
+- The site address and base path are filled in by the GitHub Pages workflow. When the domain is added under Settings > Pages, the next run uses it automatically.
 - Add official social account URLs and campus map URLs only after verification.
 - Structured data should be added after the public domain and factual institution name, address and contact data have been approved. No institutional address or registration claims are encoded now.
 - If external photo hosts are approved later, add only those hosts to the Next.js image allowlist. Prefer optimized local assets under `public/` for official photography.

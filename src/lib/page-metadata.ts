@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
+import { absoluteUrl, withBasePath } from '@/lib/base-path';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
-  const url = siteUrl ? new URL(path, siteUrl) : undefined;
+  const url = absoluteUrl(path);
   return {
     title,
     description,
@@ -16,7 +16,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       title,
       description,
       url,
-      images: ['/photos/pagri-ceremony-stage.jpg'],
+      images: [absoluteUrl('/photos/pagri-ceremony-stage.jpg') ?? withBasePath('/photos/pagri-ceremony-stage.jpg')],
     },
     twitter: { card: 'summary_large_image', title, description },
   };

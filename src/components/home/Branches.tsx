@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, MapPin, Phone } from 'lucide-react';
+import ContactButtons from '@/components/ContactButtons';
 import PhoneLinks from '@/components/PhoneLinks';
 import { ArchShape } from '@/components/brand/Arch';
 import TamkeenMark from '@/components/brand/TamkeenMark';
@@ -24,7 +25,8 @@ export function BranchCards({ lang }: { lang: Language }) {
             <p className="mt-3 flex items-center gap-2 text-body"><MapPin aria-hidden="true" className="h-4 w-4 text-gold" />{[bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ')}</p>
             {campus.phones.length ? <p className="mt-2 flex items-center gap-2 text-body"><Phone aria-hidden="true" className="h-4 w-4 text-gold" /><PhoneLinks phones={campus.phones} fallback="" /></p> : null}
             {campus.formerName ? <p className="mt-2 text-sm leading-6 text-muted">{pick(branchesIntro.formerly, lang)}: {bn ? campus.formerName : campus.formerNameEn}</p> : null}
-            <Link href={`/campuses/${campus.slug}`} className="mt-6 inline-flex min-h-10 items-center gap-2 self-start font-semibold text-emerald hover:text-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald">
+            <div className="mt-6"><ContactButtons campus={campus} lang={lang} /></div>
+            <Link href={`/campuses/${campus.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 self-start font-semibold text-emerald hover:text-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald">
               {bn ? 'শাখার তথ্য' : 'Branch details'}
               <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>

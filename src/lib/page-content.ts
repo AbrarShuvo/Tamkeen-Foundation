@@ -27,7 +27,7 @@ export const pageHeroes: Record<'about' | 'programs' | 'campuses' | 'admission' 
   news: {
     eyebrow: { bn: 'নোটিশ বোর্ড', en: 'Notice board' },
     title: { bn: 'নোটিশ ও ঘোষণা', en: 'Notices and announcements' },
-    intro: { bn: 'মাদরাসার অনুমোদিত নোটিশ, ঘোষণা ও কার্যক্রমের খবর এখানে প্রকাশ করা হবে।', en: 'The madrasa’s approved notices, announcements and news will be published here.' },
+    intro: { bn: 'ভর্তি, পরীক্ষা, ছুটি ও অনুষ্ঠানের সর্বশেষ নোটিশ।', en: 'The latest notices on admission, exams, holidays and events.' },
   },
   foundation: {
     eyebrow: { bn: 'অভিভাবক প্রতিষ্ঠান', en: 'Parent organisation' },

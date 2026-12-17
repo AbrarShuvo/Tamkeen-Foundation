@@ -4,13 +4,15 @@ import Image from 'next/image';
 import { ArrowLeft, Check, Mail, MapPin, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 import ClosingCta from '@/components/ClosingCta';
+import ContactButtons from '@/components/ContactButtons';
 import PageHero from '@/components/PageHero';
 import PhoneLinks from '@/components/PhoneLinks';
 import { ButtonLink, Container, Eyebrow } from '@/components/brand/ui';
 import { useLanguage } from '@/components/LanguageProvider';
-import { fact, pick } from '@/lib/brand-content';
+import { fact, known, pick } from '@/lib/brand-content';
 import { campusPage, pageHeroes } from '@/lib/page-content';
 import type { CampusProfile } from '@/lib/site-data';
+import { withBasePath } from '@/lib/base-path';
 
 export default function CampusDetail({ campus }: { campus: CampusProfile }) {
   const { lang } = useLanguage();
@@ -18,11 +20,10 @@ export default function CampusDetail({ campus }: { campus: CampusProfile }) {
   const name = bn ? campus.name : campus.nameEn;
   const place = [bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ');
   const former = bn ? campus.formerName : campus.formerNameEn;
-  const mapUrl = campus.mapUrl?.startsWith('https://') ? campus.mapUrl : null;
   const rows: { icon: typeof MapPin; label: string; value: ReactNode }[] = [
     { icon: MapPin, label: bn ? 'ঠিকানা' : 'Address', value: (bn ? campus.address : campus.addressEn) ?? fact('address', lang) },
     { icon: Phone, label: bn ? 'ফোন' : 'Phone', value: <PhoneLinks phones={campus.phones} fallback={fact('phone', lang)} /> },
-    { icon: Mail, label: bn ? 'ইমেইল' : 'Email', value: campus.email ?? fact('email', lang) },
+    ...(campus.email ?? known('email', lang) ? [{ icon: Mail, label: bn ? 'ইমেইল' : 'Email', value: campus.email ?? known('email', lang) }] : []),
   ];
   return (
     <main id="main-content">
@@ -39,14 +40,14 @@ export default function CampusDetail({ campus }: { campus: CampusProfile }) {
                 </li>
               ))}
             </ul>
-            {mapUrl ? <a href={mapUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex font-semibold text-emerald underline-offset-4 hover:underline">{bn ? 'মানচিত্র খুলুন' : 'Open map'}</a> : null}
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7"><ContactButtons campus={campus} lang={lang} /></div>
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-line pt-6">
               <ButtonLink href="/admission" arrow>{bn ? 'ভর্তি তথ্য' : 'Admission info'}</ButtonLink>
               <ButtonLink href="/campuses" variant="outline"><ArrowLeft aria-hidden="true" className="h-4 w-4" />{pick(campusPage.back, lang)}</ButtonLink>
             </div>
           </div>
           {campus.image ? (
-            <Image src={campus.image} alt={bn ? `${name}-এর ছবি` : `Photo of ${name}`} width={1200} height={800} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" priority />
+            <Image src={withBasePath(campus.image)} alt={bn ? `${name}-এর ছবি` : `Photo of ${name}`} width={1200} height={800} sizes="(max-width: 1023px) 100vw, 50vw" className="aspect-[4/3] w-full rounded-[1.6rem] object-cover" priority />
           ) : (
             <div className="rounded-[1.6rem] bg-mint/70 p-7 sm:p-8">
               <h2 className="font-heading text-2xl font-bold text-ink">{pick(campusPage.departmentsTitle, lang)}</h2>

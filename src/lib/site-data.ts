@@ -30,6 +30,8 @@ export type CampusProfile = {
   phones: string[];
   email: string | null;
   mapUrl: string | null;
+  /** Used for the map button until an exact Google Maps link is supplied. */
+  mapQuery: string;
   programIds: string[];
   status: VerificationStatus;
 };
@@ -75,6 +77,7 @@ export const campusProfiles: CampusProfile[] = [
     phones: ['01714-205771', '01716-506517'],
     email: null,
     mapUrl: null,
+    mapQuery: 'Taltola Market, Khilgaon, Dhaka 1219',
     programIds: [],
     status: 'verified',
   },
@@ -110,6 +113,7 @@ export const campusProfiles: CampusProfile[] = [
     phones: ['01714-205771', '01535-000080'],
     email: null,
     mapUrl: null,
+    mapQuery: 'Riazbag Jame Masjid, Dhaka',
     programIds: [],
     status: 'verified',
   },
@@ -163,7 +167,6 @@ export const contactDetails = {
   socialLinks: [],
 };
 
-export const admissionFormMode = 'demo' as const;
 
 export const publicCampuses = campusProfiles.filter((item) => item.status === 'verified');
 export const publishedNews = newsArticles.filter((item) => item.status === 'published');

@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import Logo from '@/components/brand/Logo';
 import type { Language } from '@/lib/translations';
-import { brand, fact, pick } from '@/lib/brand-content';
+import { brand, fact, known, pick } from '@/lib/brand-content';
+import { telLink } from '@/lib/contact-settings';
 
 const links = [
   { href: '/about', label: { bn: 'আমাদের সম্পর্কে', en: 'About us' } },
@@ -38,9 +39,10 @@ export default function Footer({ lang }: { lang: Language }) {
         <div>
           <Heading>CONTACT</Heading>
           <ul className="mt-5 space-y-3">
-            <li>{fact('address', lang)}</li>
-            <li>{fact('phone', lang)}</li>
-            <li>{fact('email', lang)}</li>
+            <li>{known('address', lang) ?? (lang === 'bn' ? 'খিলগাঁও ও রিয়াজবাগ, ঢাকা' : 'Khilgaon and Riazbag, Dhaka')}</li>
+            <li><a href={telLink(fact('phone', lang))} className="rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">{fact('phone', lang)}</a></li>
+            <li>{fact('officeHours', lang)}</li>
+            {known('email', lang) ? <li>{known('email', lang)}</li> : null}
           </ul>
         </div>
         <div>
@@ -48,7 +50,7 @@ export default function Footer({ lang }: { lang: Language }) {
           <ul className="mt-5 space-y-3 font-label text-[0.95rem]">
             <li>Facebook</li>
             <li>YouTube</li>
-            <li className="font-body">{fact('website', lang)}</li>
+            {known('website', lang) ? <li className="font-body">{known('website', lang)}</li> : null}
           </ul>
         </div>
       </div>

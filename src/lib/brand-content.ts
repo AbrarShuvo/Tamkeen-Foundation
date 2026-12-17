@@ -43,6 +43,12 @@ const localizedFacts: Partial<Record<keyof typeof officeFacts, Localized>> = {
   officeHours: { bn: 'সকাল ৮টা – বিকেল ৫টা', en: '8 AM – 5 PM' },
 };
 
+/** The confirmed value, or null while it is still missing, so the live site can leave it out. */
+export const known = (key: keyof typeof officeFacts, lang: Language) => {
+  const localized = localizedFacts[key];
+  return localized ? pick(localized, lang) : officeFacts[key];
+};
+
 export const fact = (key: keyof typeof officeFacts, lang: Language) => {
   const localized = localizedFacts[key];
   return localized ? pick(localized, lang) : officeFacts[key] ?? placeholders[key][lang];
@@ -154,16 +160,13 @@ export const notices = {
   eyebrow: { bn: 'নোটিশ বোর্ড', en: 'Notice board' },
   title: { bn: 'সর্বশেষ ঘোষণা', en: 'Latest notices' },
   all: { bn: 'সব নোটিশ', en: 'All notices' },
-  sampleTitle: { bn: '[নোটিশের শিরোনাম]', en: '[notice title]' },
-  sampleText: { bn: '[নোটিশের সংক্ষিপ্ত বিবরণ]', en: '[short description]' },
-  sampleDate: { bn: '[তারিখ]', en: '[date]' },
-  sampleMonth: { bn: '[মাস]', en: '[month]' },
-  emptyNote: { bn: 'নোটিশ প্রকাশ হলে এখানে দেখা যাবে।', en: 'Notices will appear here once they are published.' },
+  emptyNote: { bn: 'এই মুহূর্তে নতুন কোনো নোটিশ নেই। ভর্তি বা অন্য কোনো বিষয়ে জানতে অফিসে কল বা WhatsApp করুন।', en: 'There are no new notices right now. For admission or anything else, call or WhatsApp the office.' },
 };
 
 export const admissionCard = {
   label: 'ADMISSION',
   title: { bn: 'শিক্ষাবর্ষে ভর্তি চলছে', en: 'admissions are open' },
+  titleNoYear: { bn: 'ভর্তি চলছে', en: 'Admissions are open' },
   text: {
     bn: 'ভর্তির নিয়ম, প্রয়োজনীয় কাগজপত্র ও আসন সংক্রান্ত তথ্য জানতে অফিসে যোগাযোগ করুন।',
     en: 'Contact the office for admission rules, the documents you need and available seats.',
@@ -174,8 +177,8 @@ export const admissionCard = {
 };
 
 export const announcement = {
-  bn: (year: string, phone: string) => `${year} শিক্ষাবর্ষে ভর্তি সংক্রান্ত তথ্যের জন্য যোগাযোগ করুন: ${phone}`,
-  en: (year: string, phone: string) => `For ${year} admissions, contact: ${phone}`,
+  bn: (year: string | null, phone: string) => `${year ? `${year} শিক্ষাবর্ষে ` : ''}ভর্তি সংক্রান্ত তথ্যের জন্য যোগাযোগ করুন: ${phone}`,
+  en: (year: string | null, phone: string) => `For ${year ? `${year} ` : ''}admissions, contact: ${phone}`,
 };
 
 export const closingCta = {
