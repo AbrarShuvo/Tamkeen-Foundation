@@ -66,7 +66,8 @@ export const programsPage = {
 
 export const campusPage = {
   contactTitle: { bn: 'শাখার ঠিকানা ও ফোন', en: 'Branch address and phone' },
-  contactNote: { bn: 'প্রতিটি শাখার পূর্ণ ঠিকানা ও ফোন নম্বর নিশ্চিত হলে এখানে যুক্ত করা হবে।', en: 'Each branch’s full address and phone number will be added once confirmed.' },
+  visitTitle: { bn: 'আগে দেখুন, তারপর সিদ্ধান্ত নিন', en: 'Visit first, then decide' },
+  contactNote: { bn: 'ভর্তির আগে শাখায় এসে নিজে দেখে যান, অথবা ফোনে কথা বলুন। যেকোনো প্রশ্নে আমাদের অফিস সাহায্য করবে।', en: 'Visit a branch and see it for yourself before you decide, or call us. The office is happy to help with any question.' },
   departmentsTitle: { bn: 'এই শাখার বিভাগ', en: 'Departments at this branch' },
   departmentsNote: { bn: 'কোন শাখায় কোন বিভাগ চালু তা অফিস থেকে নিশ্চিত হয়ে নিন।', en: 'Please confirm with the office which departments run at each branch.' },
   back: { bn: 'সব শাখা', en: 'All branches' },

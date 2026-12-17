@@ -21,7 +21,8 @@ export const brand = {
 // Filled in once the madrasa confirms them. Null shows the bracketed placeholder.
 export const officeFacts = {
   academicYear: null as string | null,
-  phone: null as string | null,
+  // On the 2025 posters of both branches.
+  phone: '01714-205771' as string | null,
   email: null as string | null,
   address: null as string | null,
   officeHours: null as string | null,

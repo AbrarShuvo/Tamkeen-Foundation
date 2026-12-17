@@ -8,6 +8,7 @@ import FaqList from '@/components/FaqList';
 import InquiryForm from '@/components/InquiryForm';
 import NewsCatalog from '@/components/NewsCatalog';
 import PageHero from '@/components/PageHero';
+import PhoneLinks from '@/components/PhoneLinks';
 import { Container, Eyebrow } from '@/components/brand/ui';
 import { AdditionCards } from '@/components/home/Additions';
 import { BranchCards } from '@/components/home/Branches';
@@ -121,7 +122,7 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
         {hero}
         <Block title={bn ? 'আমাদের শাখা' : 'Our branches'}><BranchCards lang={lang} /></Block>
         <section className="pb-16 sm:pb-20">
-          <Container><NoteCard title={pick(campusPage.contactTitle, lang)} icon={<MapPin aria-hidden="true" className="h-5 w-5" />}>{pick(campusPage.contactNote, lang)}</NoteCard></Container>
+          <Container><NoteCard title={pick(campusPage.visitTitle, lang)} icon={<MapPin aria-hidden="true" className="h-5 w-5" />}>{pick(campusPage.contactNote, lang)}</NoteCard></Container>
         </section>
         <ClosingCta lang={lang} />
       </main>
@@ -211,8 +212,8 @@ export default function InstitutionalPage({ page }: { page: InstitutionalPageKey
             {publicCampuses.map((campus) => (
               <li key={campus.slug} className="rounded-[1.4rem] border border-line bg-white p-6">
                 <p className="font-heading text-lg font-bold text-ink">{bn ? campus.name : campus.nameEn}</p>
-                <p className="mt-2 flex items-center gap-2 text-body"><MapPin aria-hidden="true" className="h-4 w-4 text-gold" />{campus.address ?? [bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ')}</p>
-                <p className="mt-1 text-muted">{bn ? 'ফোন' : 'Phone'}: {campus.phone ?? fact('phone', lang)}</p>
+                <p className="mt-2 flex items-start gap-2 leading-7 text-body"><MapPin aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-gold" />{(bn ? campus.address : campus.addressEn) ?? [bn ? campus.area : campus.areaEn, bn ? campus.city : campus.cityEn].filter(Boolean).join(', ')}</p>
+                <p className="mt-1 text-muted">{bn ? 'ফোন' : 'Phone'}: <PhoneLinks phones={campus.phones} fallback={fact('phone', lang)} /></p>
               </li>
             ))}
           </ul>
