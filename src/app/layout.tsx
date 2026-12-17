@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { inter, notoSansBengali, notoNaskhArabic } from "./fonts";
+import { fontVariables } from "./fonts";
 import { LanguageProvider } from '@/components/LanguageProvider';
 import SiteFrame from '@/components/SiteFrame';
+
+const description = 'কুরআন-সুন্নাহর আলোয় ইলম, ঈমান ও চরিত্রে গড়ে উঠুক আগামী প্রজন্ম। তামকীন ফাউন্ডেশনের একটি প্রতিষ্ঠান।';
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : undefined,
   title: {
-    default: "Madrasatut Tamkeen - মাদরাসাতুত তামকীন",
-    template: "%s | Madrasatut Tamkeen"
+    default: "তামকীন মডেল মাদরাসা | Tamkeen Model Madrasa",
+    template: "%s | Tamkeen Model Madrasa"
   },
-  description: "কুরআন ও সুন্নাহর আলোকে জ্ঞান, দক্ষতা ও নৈতিকতার সমন্বয়ে একটি আদর্শ প্রজন্ম গড়ে তোলাই আমাদের লক্ষ্য।",
-  keywords: ["madrasa", "islamic education", "bangladesh", "quran learning", "islamic school"],
+  description,
+  keywords: ["Tamkeen Model Madrasa", "তামকীন মডেল মাদরাসা", "madrasa", "hifz", "islamic education", "Dhaka", "Khilgaon", "Riazbag"],
   openGraph: {
     type: 'website',
-    siteName: 'Madrasatut Tamkeen',
+    siteName: 'Tamkeen Model Madrasa',
     locale: 'bn_BD',
     alternateLocale: ['en_US'],
-    title: 'মাদরাসাতুত তামকীন | Madrasatut Tamkeen',
-    description: 'কুরআন ও সুন্নাহর আলোকে জ্ঞান, দক্ষতা ও নৈতিকতার সমন্বয়ে একটি আদর্শ প্রজন্ম গড়ে তোলার শিক্ষাযাত্রা।',
+    title: 'তামকীন মডেল মাদরাসা | Tamkeen Model Madrasa',
+    description,
+    images: [{ url: '/photos/pagri-ceremony-stage.jpg', width: 1600, height: 900, alt: 'তামকীনের পাগড়ী প্রদান অনুষ্ঠান' }],
   },
   twitter: {
-    card: 'summary',
-    title: 'মাদরাসাতুত তামকীন | Madrasatut Tamkeen',
-    description: 'কুরআন ও সুন্নাহর আলোকে জ্ঞান, দক্ষতা ও নৈতিকতার সমন্বয়ে একটি আদর্শ প্রজন্ম গড়ে তোলার শিক্ষাযাত্রা।',
+    card: 'summary_large_image',
+    title: 'তামকীন মডেল মাদরাসা | Tamkeen Model Madrasa',
+    description,
   },
 };
 
@@ -33,13 +36,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="bn" className={`${inter.variable} ${notoSansBengali.variable} ${notoNaskhArabic.variable}`}>
+    <html lang="bn" className={fontVariables}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className="font-inter antialiased bg-[#faf9f6] text-[#202923]">
+      <body className="font-body antialiased">
         <LanguageProvider><SiteFrame>{children}</SiteFrame></LanguageProvider>
       </body>
     </html>

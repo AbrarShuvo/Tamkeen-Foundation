@@ -1,4 +1,4 @@
-# Madrasatut Tamkeen
+# Tamkeen Model Madrasa (তামকীন মডেল মাদরাসা)
 
 A Bengali-first, bilingual institutional website built with Next.js App Router, React, TypeScript and Tailwind CSS. The emerald, warm-white and gold design is shared across the homepage and public routes. Institutional details that are not approved remain visibly marked as pending.
 

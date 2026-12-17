@@ -10,13 +10,14 @@ export function pageMetadata(title: string, description: string, path: string): 
     alternates: url ? { canonical: url } : undefined,
     openGraph: {
       type: 'website',
-      siteName: 'Madrasatut Tamkeen',
+      siteName: 'Tamkeen Model Madrasa',
       locale: 'bn_BD',
       alternateLocale: ['en_US'],
       title,
       description,
       url,
+      images: ['/photos/pagri-ceremony-stage.jpg'],
     },
-    twitter: { card: 'summary', title, description },
+    twitter: { card: 'summary_large_image', title, description },
   };
 }

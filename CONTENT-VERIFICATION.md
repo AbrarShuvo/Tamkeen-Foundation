@@ -1,40 +1,26 @@
 # Content verification and launch checklist
 
-The site deliberately publishes only the institutional identity and mission supplied in the project brief. Review each item with the institution before changing its status or adding it to public content.
+The site publishes the brand, branches and plans confirmed by the owner, with bracketed placeholders for anything not yet confirmed. Review each item with the institution before changing its status or adding it to public content.
 
 ## Missing official details
 
 | Information | Current state | Needed before publication |
 | --- | --- | --- |
-| Campus network identity and rebranding | Pending verification | Confirm whether the two named institutions are part of Madrasatut Tamkeen, whether they are merging, and the approved master brand and campus names. |
-| Campus records | No public campus profiles | Confirm each campus name, city, area, full address, description, facilities, programs, phone, email and map URL. Add only after approval. |
-| Leadership | Role placeholders only | Approved names, titles, qualifications and photographs for founder, governing body, principal and academic leadership. |
-| Institutional history | Timeline placeholder | Confirmed dates and events with supporting source or approval. |
-| Statistics | All values shown as pending | Verified year founded, campus count, student count and teacher/staff count, with an “as of” date and source. |
-| Education programs | All categories are potential only | Confirm offered programs, class names, curriculum, board, certification, examination system, duration, teaching methods and assessment. |
-| Admission | General guidance only | Official process, eligibility, required documents, deadlines, fees, seat availability, selection and confirmation steps, and campus-specific details. |
-| News and events | No articles are published | Approved article title, category, date, author when known, bilingual copy and image rights. |
-| Foundation | Parent relationship and broad aim supplied; legal information pending | Approved governance, registration and legal status, initiatives, objectives and leadership. Do not add donation/payment claims without an approved system. |
-| Contact information | All values pending | Approved phone, email, office and campus addresses, map links and official social accounts. |
-| Brand assets | Text based Arabic mark remains | Supply approved logo files, usage rules, favicon and social sharing artwork if available. |
+| Name and brand | Confirmed by the owner (Dec 2026) | Name তামকীন মডেল মাদরাসা / Tamkeen Model Madrasa, parent Tamkeen Foundation, logo and colors from the brand identity sheet. |
+| Branches | Two verified branches shown | খিলগাঁও (Taltola, Khilgaon; formerly Rajdhani Sawtul Quran Madrasa) and রিয়াজবাগ (formerly Al-Latiful Khabir Cadet Madrasa). Full address, phone, email and map link still needed. |
+| Departments | Four shown from the homepage design | Confirm which branch runs which department, class names, curriculum and certification. |
+| Planned additions | Shown as plans from the owner | Weekly multimedia class, monthly digital/AI and career seminar, monthly English club, talent spotting and competitions. Update wording once they start. |
+| Board | Roles only, no names | Add names only with approval. |
+| Admission | Steps are general; academic year is a placeholder | Official year, eligibility, documents, deadlines and fees. |
+| Notices | Three sample rows on the homepage, clearly marked as placeholders; none published | Approved notices with date and bilingual copy. |
+| Contact information | All values are bracketed placeholders like [মোবাইল] | Approved phone, email, office hours, addresses and social links (edit `officeFacts` in `src/lib/brand-content.ts`). |
+| Leadership, history, statistics | Not shown | Add only with a source and approval. |
 
-## Temporary imagery and placeholders
+## Photos
 
-- Homepage hero uses a representative Unsplash classroom image. The visible caption states that it is not an institutional photo. Replace it with approved school photography when supplied.
-- Campus directory displays a labeled photo placeholder; no campus photographs are available in the project.
-- Draft organization cards use the same labeled placeholder and are not represented as confirmed campuses.
-- Program and news templates use labeled placeholders unless an approved image is added.
-- Leadership names, history events, campus details, statistics, admission requirements, contact information, news and foundation governance have pending-state messaging rather than invented values.
-- No testimonials, campus counts, student counts, teacher counts, addresses, phone numbers, social URLs, deadlines or fees are published in the new public route content.
-
-## Unverified names supplied in the brief
-
-These appear only as draft organization candidates on `/campuses`:
-
-- রাজধানী সাওতুল কুরআন মাদ্রাসা — Rajdhani Sawtul Quran Madrasa
-- আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা — Al Latiful Khabir Cadet Madrasa
-
-Their final rebranding, merger status, relationship to the new master brand and locations remain unconfirmed. They are not campus profile records.
+- The six photos in `public/photos/` come from the owner and show the Sirat-un-Nabi 2025 programme and turban ceremony. They are real institutional photos, not stock images.
+- They show children's faces. Confirm guardians are fine with these appearing on the public site before it goes live.
+- Branch pages show department cards instead of a photo until branch photos are supplied.
 
 ## External integrations required
 

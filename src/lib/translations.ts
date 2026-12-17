@@ -1,4 +1,4 @@
-// Language translations for Madrasatut Tamkeen website
+// Language translations for Tamkeen Model Madrasa website
 
 export type Language = 'bn' | 'en';
 
@@ -155,8 +155,8 @@ export const translations: Record<Language, Translation> = {
       cta2: "আমাদের সম্পর্কে",
     },
     about: {
-      title: "মাদরাসাতুত তামকীন",
-      description: "মাদরাসাতুত তামকীন (মদ্রসা-তে-তামকীন) একটি আধুনিক ইসলামি শিক্ষা প্রতিষ্ঠান যা কুরআন ও সুন্নাহর আলোকে গড়ে উঠছে। আমাদের শিক্ষার দর্শন হলো এমন প্রজন্ম তৈরি করা যারা ঈমান, ইলম এবং চরিত্রে দৃঢ়ভাবে প্রতিষ্ঠিত থাকে। আমরা বিশ্বাস করি যে একটি পূর্ণাঙ্গ শিক্ষা কেবল জ্ঞানই নয়, বরং এটি চরিত্র গঠন, দক্ষতা বিকাশ এবং সামাজিক দায়িত্ববোধের সমন্বয়।",
+      title: "তামকীন মডেল মাদরাসা",
+      description: "তামকীন মডেল মাদরাসা (মদ্রসা-তে-তামকীন) একটি আধুনিক ইসলামি শিক্ষা প্রতিষ্ঠান যা কুরআন ও সুন্নাহর আলোকে গড়ে উঠছে। আমাদের শিক্ষার দর্শন হলো এমন প্রজন্ম তৈরি করা যারা ঈমান, ইলম এবং চরিত্রে দৃঢ়ভাবে প্রতিষ্ঠিত থাকে। আমরা বিশ্বাস করি যে একটি পূর্ণাঙ্গ শিক্ষা কেবল জ্ঞানই নয়, বরং এটি চরিত্র গঠন, দক্ষতা বিকাশ এবং সামাজিক দায়িত্ববোধের সমন্বয়।",
       visionTitle: "আমাদের দৃষ্টিভঙ্গি",
       visionDescription: "হতে হবে একটি আধুনিক ও মডার্ন ইসলামি শিক্ষা প্রতিষ্ঠান যা ইসলামি শিক্ষার সাথে আধুনিক জ্ঞান ও প্রযুক্তির সমন্বয় ঘটাবে। আমরা তৈরি করব এমন এক প্রজন্ম যারা কুরআন ও সুন্নাহর আলোকে গড়ে উঠবে, আধুনিক বিশ্বে নিজেকে প্রতিষ্ঠিত করবে এবং সমাজের জন্য নেতৃত্বদানের ক্ষমতা অর্জন করবে।",
       missionTitle: "আমাদের মিশন",
@@ -202,7 +202,7 @@ export const translations: Record<Language, Translation> = {
     studentLife: {
       title: "শিক্ষার্থী জীবন",
       subtitle: "শুধু শেখা নয়, গড়ে তোলা একটি পূর্ণাঙ্গ মানুষ",
-      description: "মাদরাসাতুত তামকীনে শিক্ষার্থীদের কেবল পাঠ্যক্রমই নয়, বরং জীবনের সব দিক গড়ে তোলার সুযোগ দেওয়া হয়। ক্লাসরুম শিক্ষা, গ্রুপ আলোচনা, ক্রীড়া কার্যক্রম, সাংস্কৃতিক অনুষ্ঠান এবং সামাজিক কার্যক্রমে অংশগ্রহণের মাধ্যমে শিক্ষার্থীরা তাদের ব্যক্তিত্ব বিকাশ করে।",
+      description: "তামকীন মডেল মাদরাসাে শিক্ষার্থীদের কেবল পাঠ্যক্রমই নয়, বরং জীবনের সব দিক গড়ে তোলার সুযোগ দেওয়া হয়। ক্লাসরুম শিক্ষা, গ্রুপ আলোচনা, ক্রীড়া কার্যক্রম, সাংস্কৃতিক অনুষ্ঠান এবং সামাজিক কার্যক্রমে অংশগ্রহণের মাধ্যমে শিক্ষার্থীরা তাদের ব্যক্তিত্ব বিকাশ করে।",
     },
     footer: {
       mission: "কুরআন ও সুন্নাহর আলোকে জ্ঞান, দক্ষতা ও নৈতিকতার সমন্বয়ে একটি আদর্শ প্রজন্ম গড়ে তোলাই আমাদের লক্ষ্য।",
@@ -215,7 +215,7 @@ export const translations: Record<Language, Translation> = {
       links: "দ্রুত লিংকসমূহ",
       campusLinks: "ক্যাম্পাসসমূহ",
       contactUs: "যোগাযোগ",
-      copyright: "© ২০২৬ মাদরাসাতুত তামকীন। সর্বস্বত্ব সংরক্ষিত।",
+      copyright: "© ২০২৬ তামকীন মডেল মাদরাসা। সর্বস্বত্ব সংরক্ষিত।",
     },
     foundation: {
       pillar1: "মানবতার সেবা",
@@ -281,8 +281,8 @@ export const translations: Record<Language, Translation> = {
       desc3: "Building confidence and capability",
     },
     about: {
-      title: "Madrasatut Tamkeen",
-      description: "Madrasatut Tamkeen is a modern Islamic educational institution being built according to the teachings of the Quran and Sunnah. Our educational philosophy is to create a generation that stands firmly in faith, knowledge, and character. We believe that true education encompasses not only academic learning but also character building, skill development, and social responsibility.",
+      title: "Tamkeen Model Madrasa",
+      description: "Tamkeen Model Madrasa is a modern Islamic educational institution being built according to the teachings of the Quran and Sunnah. Our educational philosophy is to create a generation that stands firmly in faith, knowledge, and character. We believe that true education encompasses not only academic learning but also character building, skill development, and social responsibility.",
       visionTitle: "Our Vision",
       visionDescription: "To become a modern Islamic educational institution that integrates traditional Islamic learning with contemporary knowledge and technology. We will create a generation that stands firm on the Quran and Sunnah, establishes itself in the modern world, and gains the capacity to lead society.",
       missionTitle: "Our Mission",
@@ -328,7 +328,7 @@ export const translations: Record<Language, Translation> = {
     studentLife: {
       title: "Student Life",
       subtitle: "More than just learning—developing complete individuals",
-      description: "At Madrasatut Tamkeen, students are given opportunities to develop not just their academics but all aspects of their personalities. Through classroom learning, group discussions, sports activities, cultural events, and community service, students build their character and capabilities.",
+      description: "At Tamkeen Model Madrasa, students are given opportunities to develop not just their academics but all aspects of their personalities. Through classroom learning, group discussions, sports activities, cultural events, and community service, students build their character and capabilities.",
     },
     admission: {
       headline: "Begin the Journey of Building Your Child's Bright Future Here",
@@ -379,7 +379,7 @@ export const translations: Record<Language, Translation> = {
       links: "Quick Links",
       campusLinks: "Campuses",
       contactUs: "Contact Us",
-      copyright: "© 2026 Madrasatut Tamkeen. All rights reserved.",
+      copyright: "© 2026 Tamkeen Model Madrasa. All rights reserved.",
     },
   }
 };

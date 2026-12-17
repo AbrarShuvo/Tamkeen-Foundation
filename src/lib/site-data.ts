@@ -11,8 +11,12 @@ export type CampusProfile = {
   slug: string;
   name: string;
   nameEn: string;
+  formerName: string | null;
+  formerNameEn: string | null;
   city: string | null;
+  cityEn: string | null;
   area: string | null;
+  areaEn: string | null;
   address: string | null;
   image: string | null;
   gallery: string[];
@@ -25,33 +29,61 @@ export type CampusProfile = {
   status: VerificationStatus;
 };
 
-export const organizationCandidates: OrganizationCandidate[] = [
+// Confirmed by the madrasa (Dec 2026): both madrasas take the name Tamkeen Model Madrasa after the upgrade.
+// Former names are kept so parents recognise each branch.
+export const organizationCandidates: OrganizationCandidate[] = [];
+
+export const campusProfiles: CampusProfile[] = [
   {
-    slug: 'rajdhani-sawtul-quran',
-    name: 'রাজধানী সাওতুল কুরআন মাদ্রাসা',
-    nameEn: 'Rajdhani Sawtul Quran Madrasa',
-    status: 'pending_verification',
+    slug: 'khilgaon',
+    name: 'খিলগাঁও শাখা',
+    nameEn: 'Khilgaon branch',
+    formerName: 'রাজধানী সাওতুল কুরআন মাদ্রাসা',
+    formerNameEn: 'Rajdhani Sawtul Quran Madrasa',
+    area: 'তালতলা, খিলগাঁও',
+    areaEn: 'Taltola, Khilgaon',
+    city: 'ঢাকা',
+    cityEn: 'Dhaka',
+    address: null,
+    image: null,
+    gallery: [],
+    description: null,
+    facilities: [],
+    phone: null,
+    email: null,
+    mapUrl: null,
+    programIds: [],
+    status: 'verified',
   },
   {
-    slug: 'al-latiful-khabir-cadet-madrasa',
-    name: 'আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা',
-    nameEn: 'Al Latiful Khabir Cadet Madrasa',
-    status: 'pending_verification',
+    slug: 'riazbag',
+    name: 'রিয়াজবাগ শাখা',
+    nameEn: 'Riazbag branch',
+    formerName: 'আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা',
+    formerNameEn: 'Al Latiful Khabir Cadet Madrasa',
+    area: 'রিয়াজবাগ',
+    areaEn: 'Riazbag',
+    city: 'ঢাকা',
+    cityEn: 'Dhaka',
+    address: null,
+    image: null,
+    gallery: [],
+    description: null,
+    facilities: [],
+    phone: null,
+    email: null,
+    mapUrl: null,
+    programIds: [],
+    status: 'verified',
   },
 ];
 
-// No campus is currently approved for a public profile.
-export const campusProfiles: CampusProfile[] = [];
-
+// The four departments shown in the final design.
 export const programCategories = [
-  { id: 'quran-hifz', name: 'কুরআন ও হিফজ', nameEn: 'Quran and Hifz' },
-  { id: 'islamic-studies', name: 'ইসলামী জ্ঞান', nameEn: 'Islamic studies' },
-  { id: 'arabic', name: 'আরবি ভাষা', nameEn: 'Arabic language' },
-  { id: 'general-education', name: 'সাধারণ শিক্ষা', nameEn: 'General education' },
-  { id: 'languages', name: 'ভাষা ও যোগাযোগ', nameEn: 'Language and communication' },
-  { id: 'skills', name: 'প্রযুক্তি ও ব্যবহারিক দক্ষতা', nameEn: 'Technology and practical skills' },
-  { id: 'character', name: 'নৈতিকতা ও চরিত্র গঠন', nameEn: 'Ethics and character development' },
-  { id: 'leadership', name: 'নেতৃত্ব ও আত্মবিশ্বাস', nameEn: 'Leadership and confidence' },
+  { id: 'nurani-nazera', name: 'নূরানী ও নাজেরা', nameEn: 'Nurani and Nazera' },
+  { id: 'hifz', name: 'হিফজুল কুরআন', nameEn: 'Hifzul Quran' },
+  { id: 'kitab', name: 'কিতাব বিভাগ', nameEn: 'Kitab department' },
+  { id: 'general', name: 'সাধারণ শিক্ষা', nameEn: 'General education' },
 ] as const;
 
 export const newsCategories = [

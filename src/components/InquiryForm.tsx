@@ -53,14 +53,14 @@ export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'adm
     setStatus('success');
   }
 
-  const inputClass = 'mt-1 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 font-bengali text-sm text-stone-900 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15';
+  const inputClass = 'mt-1 min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2 font-bengali text-sm text-ink outline-none transition focus:border-emerald focus:ring-2 focus:ring-emerald/15';
   return (
-    <form noValidate onSubmit={handleSubmit} className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm sm:p-7">
+    <form noValidate onSubmit={handleSubmit} className="rounded-[1.6rem] border border-line bg-white p-5 sm:p-7">
       <p className="mb-5 rounded-xl bg-amber-50 px-4 py-3 font-bengali text-xs leading-6 text-amber-950" role="note">{t.demo}</p>
       <div className="grid gap-4 sm:grid-cols-2">
         {fields.map((field) => (
           <div key={field.key} className={field.rows ? 'sm:col-span-2' : ''}>
-            <label htmlFor={`${kind}-${field.key}`} className="font-bengali text-sm font-semibold text-stone-800">
+            <label htmlFor={`${kind}-${field.key}`} className="font-bengali text-sm font-semibold text-ink">
               {field.label}{field.required ? <span aria-hidden="true" className="text-red-700"> *</span> : null}
             </label>
             {field.rows ? (
@@ -72,10 +72,10 @@ export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'adm
           </div>
         ))}
       </div>
-      <button type="submit" disabled={status === 'sending'} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-950 px-5 py-3 font-bengali text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-wait disabled:opacity-70">
+      <button type="submit" disabled={status === 'sending'} className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-deep px-5 py-3 font-bengali text-sm font-semibold text-white transition hover:bg-emerald focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:cursor-wait disabled:opacity-70">
         {status === 'sending' ? t.submitting : t.submit}
       </button>
-      <p aria-live="polite" className="mt-4 font-bengali text-sm leading-6 text-emerald-900">
+      <p aria-live="polite" className="mt-4 font-bengali text-sm leading-6 text-deep">
         {status === 'success' ? t.success : Object.keys(errors).length ? t.error : ''}
       </p>
     </form>
