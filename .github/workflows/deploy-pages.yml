@@ -32,7 +32,6 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
           # Set these under Settings > Secrets and variables > Actions > Variables.
-          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_KEY }}
           NEXT_PUBLIC_NOTICES_CSV_URL: ${{ vars.NOTICES_CSV_URL }}
           NEXT_TELEMETRY_DISABLED: 1
       - uses: actions/upload-pages-artifact@v3

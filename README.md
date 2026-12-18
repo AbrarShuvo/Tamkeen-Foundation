@@ -34,12 +34,11 @@ The site is a static export (`output: 'export'`), so any static host can serve t
 
 | Variable | Purpose |
 | --- | --- |
-| `WEB3FORMS_KEY` | Access key from web3forms.com, made with the office Gmail. With it, the admission and contact forms email the office. Without it, they open WhatsApp to the office number instead. |
 | `NOTICES_CSV_URL` | The notice board's Google Sheet, published as CSV (File > Share > Publish to web > CSV). Columns: `date` (YYYY-MM-DD), `title_bn`, `details_bn`, `title_en`, `details_en`. The site reads it in the visitor's browser, so new rows show without a rebuild. |
 
 After changing a variable, run the workflow again (Actions > Publish website > Run workflow).
 
-For local work the same values go in `.env.local` as `NEXT_PUBLIC_WEB3FORMS_KEY`, `NEXT_PUBLIC_NOTICES_CSV_URL`, and optionally `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`.
+For local work the same values go in `.env.local` as `NEXT_PUBLIC_NOTICES_CSV_URL`, and optionally `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH`.
 
 ## Content
 
@@ -60,3 +59,5 @@ See [CONTENT-VERIFICATION.md](CONTENT-VERIFICATION.md) for details still to conf
 ## Project checks
 
 `npm run lint` runs ESLint. `npx tsc --noEmit` runs the TypeScript check. `npm run build` creates the production build.
+
+The admission and contact forms email the office Gmail (`officeEmail` in `src/lib/contact-settings.ts`) through FormSubmit. The first enquiry sends an "Activate Form" email to that inbox; enquiries arrive once its link is clicked. WhatsApp stays as a second button.

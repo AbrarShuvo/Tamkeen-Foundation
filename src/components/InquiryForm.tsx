@@ -3,15 +3,13 @@
 import { MessageCircle, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { departments, pick } from '@/lib/brand-content';
-import { formAccessKey, whatsappLink } from '@/lib/contact-settings';
+import { formEndpoint, whatsappLink } from '@/lib/contact-settings';
 import { siteCopy } from '@/lib/site-copy';
 import { publicCampuses } from '@/lib/site-data';
 import type { Language } from '@/lib/translations';
 
 type Field = { key: string; label: string; required?: boolean; type?: string; rows?: number; options?: string[] };
 type Status = 'idle' | 'sending' | 'success' | 'failed' | 'whatsapp';
-
-const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'admission' | 'contact' }) {
   const t = siteCopy[lang].form;
@@ -71,7 +69,7 @@ export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'adm
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!formAccessKey) {
+    if (!formEndpoint) {
       sendOnWhatsApp(form);
       return;
     }
@@ -79,24 +77,24 @@ export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'adm
 
     setStatus('sending');
     const data = new FormData(form);
-    const payload: Record<string, string | boolean> = {
-      access_key: formAccessKey,
-      subject: subjectLine,
-      from_name: 'Tamkeen Model Madrasa website',
-      botcheck: data.get('botcheck') === 'on',
+    const payload: Record<string, string> = {
+      _subject: subjectLine,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: data.get('botcheck') === 'on' ? 'on' : '',
     };
     const email = String(data.get('email') ?? '').trim();
-    if (email) payload.email = email;
+    if (email) payload._replyto = email;
     for (const entry of readValues(form)) payload[entry.label] = entry.value;
 
     try {
-      const response = await fetch(WEB3FORMS_URL, {
+      const response = await fetch(formEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload),
       });
       const result: unknown = await response.json().catch(() => null);
-      const ok = response.ok && typeof result === 'object' && result !== null && 'success' in result && result.success === true;
+      const ok = response.ok && typeof result === 'object' && result !== null && 'success' in result && String(result.success) === 'true';
       if (!ok) throw new Error('send failed');
       form.reset();
       setStatus('success');
@@ -139,20 +137,20 @@ export default function InquiryForm({ lang, kind }: { lang: Language; kind: 'adm
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        {formAccessKey ? (
+        {formEndpoint ? (
           <button type="submit" disabled={status === 'sending'} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-deep px-5 py-3 font-bengali text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-emerald active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald disabled:cursor-wait disabled:opacity-70">
             <Send aria-hidden="true" className="h-4 w-4" />{status === 'sending' ? t.submitting : t.submit}
           </button>
         ) : null}
         <button
-          type={formAccessKey ? 'button' : 'submit'}
-          onClick={formAccessKey ? (event) => { const form = event.currentTarget.form; if (form) sendOnWhatsApp(form); } : undefined}
-          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 font-bengali text-sm font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald ${formAccessKey ? 'bg-mint text-deep hover:bg-[#d4eadd]' : 'bg-deep text-white hover:bg-emerald'}`}
+          type={formEndpoint ? 'button' : 'submit'}
+          onClick={formEndpoint ? (event) => { const form = event.currentTarget.form; if (form) sendOnWhatsApp(form); } : undefined}
+          className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 font-bengali text-sm font-semibold transition-[background-color,transform] duration-150 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald ${formEndpoint ? 'bg-mint text-deep hover:bg-[#d4eadd]' : 'bg-deep text-white hover:bg-emerald'}`}
         >
           <MessageCircle aria-hidden="true" className="h-4 w-4" />{t.submitWhatsApp}
         </button>
       </div>
-      {formAccessKey ? null : <p className="mt-3 font-bengali text-xs text-muted">{t.whatsappNote}</p>}
+      {formEndpoint ? null : <p className="mt-3 font-bengali text-xs text-muted">{t.whatsappNote}</p>}
       <p aria-live="polite" className={`mt-4 font-bengali text-sm leading-6 ${status === 'failed' ? 'text-red-700' : 'text-deep'}`}>{statusText[status]}</p>
     </form>
   );

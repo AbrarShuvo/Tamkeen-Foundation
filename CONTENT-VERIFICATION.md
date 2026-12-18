@@ -13,7 +13,7 @@ The site publishes the brand, branches and plans confirmed by the owner. Details
 | Board | Roles only, no names | Add names only with approval. |
 | Admission | Steps are general; the academic year is hidden until set | Official year, eligibility, documents, deadlines and fees. |
 | Notices | Read from the office's Google Sheet (`NOTICES_CSV_URL`); a friendly empty message shows until it is set | The office adds rows to the sheet; nothing else is needed. |
-| Contact information | Phone 01714-205771 and office hours 8 AM – 5 PM confirmed; email hidden until set | Main Gmail, the closed day, Facebook and YouTube links, and exact Google Maps links for each branch (edit `officeFacts` in `src/lib/brand-content.ts` and `mapUrl` in `src/lib/site-data.ts`). Confirm 01714-205771 is on WhatsApp. |
+| Contact information | Phone 01714-205771 and office hours 8 AM – 5 PM confirmed; email tamkeen.bd@gmail.com | The closed day, Facebook and YouTube links, and exact Google Maps links for each branch (edit `officeFacts` in `src/lib/brand-content.ts` and `mapUrl` in `src/lib/site-data.ts`). Confirm 01714-205771 is on WhatsApp. |
 | Leadership, history, statistics | Not shown | Add only with a source and approval. |
 
 ## Photos
@@ -24,7 +24,7 @@ The site publishes the brand, branches and plans confirmed by the owner. Details
 
 ## External integrations required
 
-- Forms: without `WEB3FORMS_KEY` they open WhatsApp to the office with the filled-in details. With the key, they email the office through Web3Forms (which receives parents' details on its way to the inbox), with WhatsApp kept as a second button. A hidden honeypot box stops simple spam bots.
+- Forms: they email the office Gmail tamkeen.bd@gmail.com through FormSubmit (which receives parents' details on its way to the inbox), with WhatsApp kept as a second button. The first enquiry sends an "Activate Form" email that must be clicked once. A hidden honeypot box stops simple spam bots.
 - The site address and base path are filled in by the GitHub Pages workflow. When the domain is added under Settings > Pages, the next run uses it automatically.
 - Add official social account URLs and campus map URLs only after verification.
 - Structured data should be added after the public domain and factual institution name, address and contact data have been approved. No institutional address or registration claims are encoded now.

@@ -5,12 +5,15 @@
 /** Office mobile on both branches' 2025 posters, in international form for WhatsApp. */
 export const officeWhatsApp = '8801714205771';
 
+/** Main office email, given by the owner on Dec 18 2026. */
+export const officeEmail = 'tamkeen.bd@gmail.com';
+
 /**
- * Web3Forms access key, created with the office Gmail at web3forms.com. The key only lets the
- * site send mail to that inbox, so it is safe to keep in the code. Empty means the form sends
- * the enquiry through WhatsApp instead.
+ * The admission and contact forms email the office through FormSubmit (formsubmit.co).
+ * The first enquiry sends an "Activate Form" mail to the office Gmail; mail arrives after
+ * that link is clicked once. Empty means the form sends the enquiry through WhatsApp instead.
  */
-export const formAccessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? '';
+export const formEndpoint = officeEmail ? `https://formsubmit.co/ajax/${officeEmail}` : '';
 
 /**
  * Notice board: a Google Sheet published as CSV (File > Share > Publish to web > CSV).

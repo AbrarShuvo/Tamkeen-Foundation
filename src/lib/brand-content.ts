@@ -1,5 +1,6 @@
 // Bilingual content for the final Tamkeen Model Madrasa design.
 // Only facts the madrasa has confirmed are written as facts; everything else stays a [placeholder].
+import { officeEmail } from '@/lib/contact-settings';
 import type { Language } from '@/lib/translations';
 
 export type Localized = Record<Language, string>;
@@ -23,7 +24,7 @@ export const officeFacts = {
   academicYear: null as string | null,
   // On the 2025 posters of both branches.
   phone: '01714-205771' as string | null,
-  email: null as string | null,
+  email: officeEmail as string | null,
   address: null as string | null,
   officeHours: null as string | null,
   website: null as string | null,
