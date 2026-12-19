@@ -37,6 +37,6 @@ export const noticeEntries: NoticeEntry[] = [
       'New session book festival: Saturday 2 January 2027 at 10 AM, in sha Allah.',
       '— Muhammad Nurul Amin, Principal, Taltola Market branch',
     ].join('\n'),
-    image: '/notices/2026-12-15-taltola-notice.png',
+    image: '/notices/2026-12-15-taltola-notice-letterhead.png',
   },
 ];
