@@ -6,7 +6,7 @@ import type { Language } from '@/lib/translations';
 import { withBasePath } from '@/lib/base-path';
 import { noticeEntries } from '@/lib/notice-entries';
 
-export type Notice = { date: Date; title: string; details: string; image?: string };
+export type Notice = { date: Date; title: string; details: string; branch?: string; image?: string };
 type SheetRow = Record<string, string>;
 export type NoticeState = { status: 'loading' | 'ready' | 'off'; notices: Notice[] };
 
@@ -56,7 +56,8 @@ const toNotices = (rows: SheetRow[], lang: Language): Notice[] =>
       const title = lang === 'en' && row.title_en ? row.title_en : titleBn || row.title_en || '';
       const details = lang === 'en' && row.title_en ? row.details_en ?? '' : row.details_bn || row.details_en || '';
       const image = isLocalPath(row.image ?? '') ? withBasePath(row.image) : undefined;
-      return date && title ? { date, title, details, image } : null;
+      const branch = (lang === 'en' ? row.branch_en || row.branch_bn : row.branch_bn || row.branch_en) || undefined;
+      return date && title ? { date, title, details, branch, image } : null;
     })
     .filter((notice): notice is Notice => notice !== null)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
@@ -65,7 +66,7 @@ const isLocalPath = (url: string) => /^\/(?!\/)/.test(url);
 const isAllowedSource = (url: string) => url.startsWith('https://docs.google.com/spreadsheets/') || isLocalPath(url);
 
 /** Notices kept in the site, in the same shape as sheet rows. */
-const builtInRows: SheetRow[] = noticeEntries.map((entry) => ({ ...entry, image: entry.image ?? '' }));
+const builtInRows: SheetRow[] = noticeEntries.map((entry) => ({ ...entry, branch_bn: entry.branch_bn ?? '', branch_en: entry.branch_en ?? '', image: entry.image ?? '' }));
 
 /** Loads the office's published notice sheet in the visitor's browser. */
 export const useNotices = (lang: Language): NoticeState => {

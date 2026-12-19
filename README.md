@@ -34,7 +34,7 @@ The site is a static export (`output: 'export'`), so any static host can serve t
 
 | Variable | Purpose |
 | --- | --- |
-| `NOTICES_CSV_URL` | The notice board's Google Sheet, published as CSV (File > Share > Publish to web > CSV). Columns: `date` (YYYY-MM-DD), `title_bn`, `details_bn`, `title_en`, `details_en`. The site reads it in the visitor's browser, so new rows show without a rebuild. An optional `image` column can point to a notice picture in `public/`. Notices can also be added in `src/lib/notice-entries.ts`; both lists show together. |
+| `NOTICES_CSV_URL` | The notice board's Google Sheet, published as CSV (File > Share > Publish to web > CSV). Columns: `date` (YYYY-MM-DD), `title_bn`, `details_bn`, `title_en`, `details_en`. The site reads it in the visitor's browser, so new rows show without a rebuild. Optional columns: `image` (a notice picture in `public/`) and `branch_bn`/`branch_en` (a label for a notice meant for one branch). Notices can also be added in `src/lib/notice-entries.ts`; both lists show together. |
 
 After changing a variable, run the workflow again (Actions > Publish website > Run workflow).
 
