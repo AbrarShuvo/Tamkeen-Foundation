@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { noticesCsvUrl } from '@/lib/contact-settings';
 import type { Language } from '@/lib/translations';
 import { withBasePath } from '@/lib/base-path';
+import { noticeEntries } from '@/lib/notice-entries';
 
-export type Notice = { date: Date; title: string; details: string };
+export type Notice = { date: Date; title: string; details: string; image?: string };
 type SheetRow = Record<string, string>;
 export type NoticeState = { status: 'loading' | 'ready' | 'off'; notices: Notice[] };
 
@@ -49,17 +50,22 @@ const toDate = (value: string) => {
 
 const toNotices = (rows: SheetRow[], lang: Language): Notice[] =>
   rows
-    .map((row) => {
+    .map((row): Notice | null => {
       const date = toDate(row.date ?? '');
       const titleBn = row.title_bn ?? '';
       const title = lang === 'en' && row.title_en ? row.title_en : titleBn || row.title_en || '';
       const details = lang === 'en' && row.title_en ? row.details_en ?? '' : row.details_bn || row.details_en || '';
-      return date && title ? { date, title, details } : null;
+      const image = isLocalPath(row.image ?? '') ? withBasePath(row.image) : undefined;
+      return date && title ? { date, title, details, image } : null;
     })
     .filter((notice): notice is Notice => notice !== null)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 
-const isAllowedSource = (url: string) => url.startsWith('https://docs.google.com/spreadsheets/') || /^\/(?!\/)/.test(url);
+const isLocalPath = (url: string) => /^\/(?!\/)/.test(url);
+const isAllowedSource = (url: string) => url.startsWith('https://docs.google.com/spreadsheets/') || isLocalPath(url);
+
+/** Notices kept in the site, in the same shape as sheet rows. */
+const builtInRows: SheetRow[] = noticeEntries.map((entry) => ({ ...entry, image: entry.image ?? '' }));
 
 /** Loads the office's published notice sheet in the visitor's browser. */
 export const useNotices = (lang: Language): NoticeState => {
@@ -77,9 +83,9 @@ export const useNotices = (lang: Language): NoticeState => {
     return () => controller.abort();
   }, [source]);
 
-  if (!source || failed) return { status: 'off', notices: [] };
-  if (!rows) return { status: 'loading', notices: [] };
-  return { status: 'ready', notices: toNotices(rows, lang) };
+  if (!source || failed) return builtInRows.length ? { status: 'ready', notices: toNotices(builtInRows, lang) } : { status: 'off', notices: [] };
+  if (!rows) return builtInRows.length ? { status: 'ready', notices: toNotices(builtInRows, lang) } : { status: 'loading', notices: [] };
+  return { status: 'ready', notices: toNotices([...builtInRows, ...rows], lang) };
 };
 
 export const noticeDay = (date: Date, lang: Language) => date.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric' });

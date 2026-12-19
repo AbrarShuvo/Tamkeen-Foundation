@@ -1,6 +1,7 @@
 'use client';
 
-import { BellRing } from 'lucide-react';
+import Image from 'next/image';
+import { BellRing, FileImage } from 'lucide-react';
 import { notices as noticeText, pick } from '@/lib/brand-content';
 import { noticeDay, noticeFullDate, noticeMonth, useNotices } from '@/lib/notices';
 import type { Language } from '@/lib/translations';
@@ -40,11 +41,22 @@ export default function NoticeList({ lang, limit, full = false }: { lang: Langua
             <span className="font-heading text-xl font-bold text-deep">{noticeDay(notice.date, lang)}</span>
             <span className="text-sm text-muted">{noticeMonth(notice.date, lang)}</span>
           </span>
-          <span className="flex-1 pt-1">
+          <div className="min-w-0 flex-1 pt-1">
             <span className="block font-heading text-lg font-bold leading-snug text-ink">{notice.title}</span>
             {notice.details ? <span className={`mt-1.5 block whitespace-pre-line leading-7 text-muted ${full ? '' : 'line-clamp-2'}`}>{notice.details}</span> : null}
             {full ? <span className="mt-2 block text-sm text-muted">{noticeFullDate(notice.date, lang)}</span> : null}
-          </span>
+            {notice.image && full ? (
+              <a href={notice.image} target="_blank" rel="noopener" className="mt-5 block w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-white transition hover:border-emerald">
+                <Image src={notice.image} alt={lang === 'bn' ? `নোটিশ: ${notice.title}` : `Notice: ${notice.title}`} width={1654} height={2339} sizes="(max-width: 640px) 100vw, 384px" className="h-auto w-full" />
+              </a>
+            ) : null}
+            {notice.image ? (
+              <a href={notice.image} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-2 font-semibold text-emerald hover:text-deep">
+                <FileImage aria-hidden="true" className="h-4 w-4" />
+                {lang === 'bn' ? 'নোটিশটি দেখুন' : 'View the notice'}
+              </a>
+            ) : null}
+          </div>
         </li>
       ))}
     </ul>
