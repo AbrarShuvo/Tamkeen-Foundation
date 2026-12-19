@@ -26,7 +26,7 @@ export const noticeEntries: NoticeEntry[] = [
       'হিফজুল কুরআন ক্লাস: ২৩.১২.২০২৬ (বুধবার) সকাল থেকে শুরু হবে, ইন শা আল্লাহ।',
       'নতুন সেশনে ভর্তি ও নাম রেজিস্ট্রেশন: ২৩.১২.২০২৬ (বুধবার) থেকে শুরু হবে, ইন শা আল্লাহ।',
       'নতুন সেশনের বই উৎসব: ০২.০১.২০২৭ (শনিবার) সকাল ১০টায় অনুষ্ঠিত হবে, ইন শা আল্লাহ।',
-      '— মুহাম্মদ নূরুল আমিন, প্রিন্সিপাল, তালতলা মার্কেট শাখা',
+      '— মুহাম্মদ নূরুল আমীন, প্রিন্সিপাল, তালতলা মার্কেট শাখা',
     ].join('\n'),
     title_en: 'Year-end holiday and the new academic session',
     details_en: [
@@ -37,6 +37,6 @@ export const noticeEntries: NoticeEntry[] = [
       'New session book festival: Saturday 2 January 2027 at 10 AM, in sha Allah.',
       '— Muhammad Nurul Amin, Principal, Taltola Market branch',
     ].join('\n'),
-    image: '/notices/2026-12-15-year-end-notice-khilgaon-taltola.png',
+    image: '/notices/2026-12-15-taltola-year-end-notice.png',
   },
 ];
