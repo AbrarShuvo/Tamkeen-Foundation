@@ -42,7 +42,7 @@ export default function NoticeList({ lang, limit, full = false }: { lang: Langua
             <span className="text-sm text-muted">{noticeMonth(notice.date, lang)}</span>
           </span>
           <div className="min-w-0 flex-1 pt-1">
-            {notice.branch ? <span className="mb-2 inline-flex rounded-full bg-mint px-3 py-1 text-sm font-semibold text-deep">{notice.branch}</span> : null}
+            {notice.branch ? <span className="mb-1 block text-sm text-muted">{notice.branch}</span> : null}
             <span className="block font-heading text-lg font-bold leading-snug text-ink">{notice.title}</span>
             {notice.details ? <span className={`mt-1.5 block whitespace-pre-line leading-7 text-muted ${full ? '' : 'line-clamp-2'}`}>{notice.details}</span> : null}
             {full ? <span className="mt-2 block text-sm text-muted">{noticeFullDate(notice.date, lang)}</span> : null}
