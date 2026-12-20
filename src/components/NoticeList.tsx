@@ -36,7 +36,7 @@ export default function NoticeList({ lang, limit, full = false }: { lang: Langua
   return (
     <ul className="mt-10 divide-y divide-line border-y border-line">
       {shown.map((notice) => (
-        <li key={`${notice.date.getTime()}-${notice.title}`} className="flex items-start gap-5 py-6">
+        <li key={`${notice.date.getTime()}-${notice.branch ?? ""}-${notice.title}`} className="flex items-start gap-5 py-6">
           <span className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl bg-mint">
             <span className="font-heading text-xl font-bold text-deep">{noticeDay(notice.date, lang)}</span>
             <span className="text-sm text-muted">{noticeMonth(notice.date, lang)}</span>

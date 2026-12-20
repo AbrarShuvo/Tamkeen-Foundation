@@ -17,6 +17,28 @@ export type NoticeEntry = {
 export const noticeEntries: NoticeEntry[] = [
   {
     date: '2026-12-15',
+    branch_bn: 'রিয়াজবাগ শাখা, খিলগাঁও',
+    branch_en: 'Riazbagh branch, Khilgaon',
+    title_bn: 'বর্ষ সমাপনী ছুটি ও নতুন শিক্ষাবর্ষের কার্যক্রম',
+    details_bn: [
+      'বর্ষ সমাপনী ছুটি: ১৬.১২.২০২৬ (বুধবার) থেকে ৩১.১২.২০২৬ (বৃহস্পতিবার) পর্যন্ত সকল ক্লাস বন্ধ থাকবে।',
+      'বার্ষিক পরীক্ষার ফলাফল: ২৪.১২.২০২৬ (বৃহস্পতিবার) সকাল ১০টায় প্রকাশ করা হবে, ইন শা আল্লাহ।',
+      'নতুন সেশনে ভর্তি ও নাম রেজিস্ট্রেশন: ২৪.১২.২০২৬ (বৃহস্পতিবার) থেকে শুরু হবে, ইন শা আল্লাহ।',
+      'নতুন সেশনের বই উৎসব: ০২.০১.২০২৭ (শনিবার) সকাল ১০টায় অনুষ্ঠিত হবে, ইন শা আল্লাহ।',
+      '— মুহাম্মদ নূরুল আমীন, প্রিন্সিপাল, রিয়াজবাগ শাখা',
+    ].join('\n'),
+    title_en: 'Year-end holiday and the new academic session',
+    details_en: [
+      'Year-end holiday: no classes from Wednesday 16 December to Thursday 31 December 2026.',
+      'Annual exam results: Thursday 24 December 2026 at 10 AM, in sha Allah.',
+      'New session admission and registration: opens on Thursday 24 December 2026, in sha Allah.',
+      'New session book festival: Saturday 2 January 2027 at 10 AM, in sha Allah.',
+      '— Muhammad Nurul Amin, Principal, Riazbagh branch',
+    ].join('\n'),
+    image: '/notices/2026-12-15-riazbagh-notice.png',
+  },
+  {
+    date: '2026-12-15',
     branch_bn: 'তালতলা মার্কেট শাখা, খিলগাঁও',
     branch_en: 'Taltola Market branch, Khilgaon',
     title_bn: 'বর্ষ সমাপনী ছুটি ও নতুন শিক্ষাবর্ষের কার্যক্রম',
