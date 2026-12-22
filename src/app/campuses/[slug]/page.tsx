@@ -2,6 +2,20 @@ import { notFound } from 'next/navigation';
 import CampusDetail from '@/components/CampusDetail';
 import { campusProfiles, publicCampuses } from '@/lib/site-data';
 import { pageMetadata } from '@/lib/page-metadata';
+import JsonLd from '@/components/JsonLd';
+import { campusSchema } from '@/lib/structured-data';
+
+/** Search title and description per branch, from the facts shown on the branch page. */
+const campusSeo: Record<string, { title: string; description: string }> = {
+  khilgaon: {
+    title: 'খিলগাঁও (তালতলা) শাখা: হিফজ ও জেনারেল মাদরাসা',
+    description: 'তামকীন মডেল মাদরাসা, খিলগাঁও শাখা (আগে রাজধানী সাওতুল কুরআন মাদ্রাসা): তালতলা মার্কেটের পূর্ব পাশে। নূরানী, নাযেরা, হিফজ ও প্লে থেকে ৬ষ্ঠ শ্রেণি; আবাসিক, অনাবাসিক ও ডে-কেয়ার।',
+  },
+  riazbag: {
+    title: 'রিয়াজবাগ শাখা: আলিয়া, হিফজ ও নূরানী মাদরাসা',
+    description: 'তামকীন মডেল মাদরাসা, রিয়াজবাগ শাখা (আগে আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা): রিয়াজবাগ জামে মসজিদ সংলগ্ন। আলিয়া প্লে থেকে দশম শ্রেণি, হিফজুল কুরআন, নূরানী ও নাযেরা।',
+  },
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -11,7 +25,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const campus = publicCampuses.find((item) => item.slug === slug);
   return campus
-    ? pageMetadata(campus.name, campus.description ?? 'তামকীন মডেল মাদরাসার শাখা পরিচিতি।', `/campuses/${slug}`)
+    ? pageMetadata(campusSeo[slug]?.title ?? campus.name, campusSeo[slug]?.description ?? campus.description ?? 'তামকীন মডেল মাদরাসার শাখা পরিচিতি।', `/campuses/${slug}`)
     : pageMetadata('ক্যাম্পাস পরিচিতি', 'যাচাইকৃত ক্যাম্পাস তথ্য প্রকাশিত হলে এই পৃষ্ঠা হালনাগাদ হবে।', `/campuses/${slug}`);
 }
 
@@ -19,5 +33,10 @@ export default async function CampusDetailPage({ params }: Props) {
   const { slug } = await params;
   const campus = campusProfiles.find((item) => item.slug === slug && item.status === 'verified');
   if (!campus) notFound();
-  return <CampusDetail campus={campus} />;
+  return (
+    <>
+      <JsonLd data={campusSchema(campus)} />
+      <CampusDetail campus={campus} />
+    </>
+  );
 }

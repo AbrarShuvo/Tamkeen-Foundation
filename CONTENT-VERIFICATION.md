@@ -33,3 +33,8 @@ The site publishes the brand, branches and plans confirmed by the owner. Details
 ## Data status rules
 
 `src/lib/site-data.ts` is the editable source of public data. Use `draft` while preparing content, `pending_verification` while checking it, `verified` for approved campus/institution records, and `published` for approved news. The public campus and news selectors filter by the publishable statuses; keep pending records out of those arrays.
+
+## Search (SEO), Dec 22 2026
+- Canonicals, sitemap and robots now use https://tamkeenmadrasa.com.
+- schema.org data added: site-wide WebSite + EducationalOrganization, and a School entry per branch page. It repeats only facts already shown on the site (names, former names, addresses, phones, email, departments). No coordinates, founding year or ratings.
+- Page titles and descriptions rewritten around what parents search (madrasa, hifz, Khilgaon, Taltola, Riazbag), using existing content only.
