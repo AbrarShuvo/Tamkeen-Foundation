@@ -1,7 +1,7 @@
 import InstitutionalPage from '@/components/InstitutionalPage';
 import { pageMetadata } from '@/lib/page-metadata';
 
-export const metadata = pageMetadata('ভর্তি তথ্য: হিফজ, নূরানী ও জেনারেল বিভাগ', 'তামকীন মডেল মাদরাসায় ভর্তির ধাপ, প্রয়োজনীয় কাগজপত্র ও ভর্তি অনুসন্ধান। খিলগাঁও (তালতলা) ও রিয়াজবাগ শাখা, ফোন 01714-205771।', '/admission');
+export const metadata = pageMetadata('খিলগাঁও মাদ্রাসা ভর্তি ২০২৭: হিফজ, নূরানী ও আলিয়া', 'তামকীন মডেল মাদরাসায় ২০২৭ সেশনের ভর্তি শুরু: তালতলা মার্কেট শাখায় ২৩ ডিসেম্বর, রিয়াজবাগ শাখায় ২৪ ডিসেম্বর ২০২৬। খিলগাঁও, ঢাকা। ফোন 01714-205771।', '/admission');
 
 export default function AdmissionPage() {
   return <InstitutionalPage page="admission" />;

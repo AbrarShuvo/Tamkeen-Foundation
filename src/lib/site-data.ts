@@ -43,8 +43,9 @@ export const organizationCandidates: OrganizationCandidate[] = [];
 export const campusProfiles: CampusProfile[] = [
   {
     slug: 'khilgaon',
-    name: 'খিলগাঁও শাখা',
-    nameEn: 'Khilgaon branch',
+    // The owner's title for this branch (Dec 2026). Both branches are in Khilgaon.
+    name: 'তালতলা মার্কেট শাখা',
+    nameEn: 'Taltola Market branch',
     formerName: 'রাজধানী সাওতুল কুরআন মাদ্রাসা',
     formerNameEn: 'Rajdhani Sawtul Quran Madrasa',
     area: 'তালতলা, খিলগাঁও',
@@ -87,12 +88,12 @@ export const campusProfiles: CampusProfile[] = [
     nameEn: 'Riazbag branch',
     formerName: 'আল লাতীফুল খাবীর ক্যাডেট মাদ্রাসা',
     formerNameEn: 'Al Latiful Khabir Cadet Madrasa',
-    area: 'রিয়াজবাগ',
-    areaEn: 'Riazbag',
+    area: 'রিয়াজবাগ, খিলগাঁও',
+    areaEn: 'Riazbag, Khilgaon',
     city: 'ঢাকা',
     cityEn: 'Dhaka',
-    address: '১৩৯/৪/এ, রিয়াজবাগ জামে মসজিদ সংলগ্ন, ঢাকা',
-    addressEn: '139/4/A, next to Riazbag Jame Masjid, Dhaka',
+    address: '১৩৯/৪/এ, রিয়াজবাগ জামে মসজিদ সংলগ্ন, রিয়াজবাগ, খিলগাঁও, ঢাকা',
+    addressEn: '139/4/A, next to Riazbag Jame Masjid, Riazbag, Khilgaon, Dhaka',
     image: null,
     gallery: [],
     description: null,

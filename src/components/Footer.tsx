@@ -39,7 +39,7 @@ export default function Footer({ lang }: { lang: Language }) {
         <div>
           <Heading>CONTACT</Heading>
           <ul className="mt-5 space-y-3">
-            <li>{known('address', lang) ?? (lang === 'bn' ? 'খিলগাঁও ও রিয়াজবাগ, ঢাকা' : 'Khilgaon and Riazbag, Dhaka')}</li>
+            <li>{known('address', lang) ?? (lang === 'bn' ? 'তালতলা ও রিয়াজবাগ, খিলগাঁও, ঢাকা' : 'Taltola and Riazbag, Khilgaon, Dhaka')}</li>
             <li><a href={telLink(fact('phone', lang))} className="rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">{fact('phone', lang)}</a></li>
             <li>{fact('officeHours', lang)}</li>
             {known('email', lang) ? <li>{known('email', lang)}</li> : null}

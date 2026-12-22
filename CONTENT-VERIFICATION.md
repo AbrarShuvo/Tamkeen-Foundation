@@ -7,7 +7,7 @@ The site publishes the brand, branches and plans confirmed by the owner. Details
 | Information | Current state | Needed before publication |
 | --- | --- | --- |
 | Name and brand | Confirmed by the owner (Dec 2026) | Name তামকীন মডেল মাদরাসা / Tamkeen Model Madrasa, parent Tamkeen Foundation, logo and colors from the brand identity sheet. |
-| Branches | Two verified branches shown | খিলগাঁও (Taltola, Khilgaon; formerly Rajdhani Sawtul Quran Madrasa) and রিয়াজবাগ (formerly Al-Latiful Khabir Cadet Madrasa). Addresses, phone numbers, departments and features come from each branch's 2025 admission posters (shared by the owner, Dec 17 2026); recheck them for 2027. Email and map links still needed. The office phone 01714-205771 is the number on both branches' posters. |
+| Branches | Two verified branches shown | তালতলা মার্কেট শাখা (Taltola, Khilgaon; the owner's title, Dec 2026; formerly Rajdhani Sawtul Quran Madrasa) and রিয়াজবাগ (formerly Al-Latiful Khabir Cadet Madrasa). Addresses, phone numbers, departments and features come from each branch's 2025 admission posters (shared by the owner, Dec 17 2026); recheck them for 2027. Email and map links still needed. The office phone 01714-205771 is the number on both branches' posters. |
 | Departments | Four shown from the homepage design | Confirm which branch runs which department, class names, curriculum and certification. |
 | Planned additions | Shown as plans from the owner | Weekly multimedia class, monthly digital/AI and career seminar, monthly English club, talent spotting and competitions. Update wording once they start. |
 | Board | Roles only, no names | Add names only with approval. |
@@ -38,3 +38,4 @@ The site publishes the brand, branches and plans confirmed by the owner. Details
 - Canonicals, sitemap and robots now use https://tamkeenmadrasa.com.
 - schema.org data added: site-wide WebSite + EducationalOrganization, and a School entry per branch page. It repeats only facts already shown on the site (names, former names, addresses, phones, email, departments). No coordinates, founding year or ratings.
 - Page titles and descriptions rewritten around what parents search (madrasa, hifz, Khilgaon, Taltola, Riazbag), using existing content only.
+- Second pass, Dec 22 2026, from what Google itself suggests and shows: titles use the spelling parents type (মাদ্রাসা) next to the official name; the Taltola branch carries the owner's title তালতলা মার্কেট শাখা; the Riazbag address says খিলগাঁও (owner's correction); the admission page says 2027 and gives the opening dates from the two Dec 15 notices. Update the admission year and dates each session (`academicYear` in `src/lib/brand-content.ts`, the admission title and the first admission FAQ).

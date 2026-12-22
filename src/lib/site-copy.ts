@@ -121,7 +121,7 @@ const bn = {
     formTitle: 'ভর্তির বিষয়ে জানতে চান?',
     formNote: 'ফর্মটি পূরণ করুন, অফিস থেকে আপনার সাথে যোগাযোগ করা হবে। এটি চূড়ান্ত আবেদন নয়; ভর্তি নিশ্চিত হবে শাখা অফিসে এসে।',
     faqs: [
-      { question: 'ভর্তির সময়সীমা কখন?', answer: 'সময়সীমা এখনো আনুষ্ঠানিকভাবে নিশ্চিত হয়নি।' },
+      { question: 'নতুন সেশনে ভর্তি কবে শুরু?', answer: 'তালতলা মার্কেট শাখায় ২৩ ডিসেম্বর ২০২৬ এবং রিয়াজবাগ শাখায় ২৪ ডিসেম্বর ২০২৬ থেকে ভর্তি ও নাম রেজিস্ট্রেশন শুরু, ইন শা আল্লাহ। ভর্তির শেষ তারিখ অফিস থেকে জেনে নিন।' },
       { question: 'আবেদন ফি কত?', answer: 'কোনো ফি বা অর্থপ্রদানের তথ্য প্রকাশিত হয়নি।' },
       { question: 'এই ফর্ম জমা দিলে কি আবেদন সম্পন্ন হবে?', answer: 'না। ফর্মটি অফিসে পৌঁছায়, তারপর অফিস থেকে আপনার সাথে যোগাযোগ করা হবে। ভর্তি নিশ্চিত হয় শাখা অফিসে এসে।' },
     ],
@@ -310,7 +310,7 @@ const en: Widen<typeof bn> = {
     formTitle: 'Want to know about admission?',
     formNote: 'Fill in the form and the office will contact you. This is not a final application; admission is confirmed at the branch office.',
     faqs: [
-      { question: 'When is the admission deadline?', answer: 'A deadline has not been formally confirmed.' },
+      { question: 'When does admission for the new session start?', answer: 'Admission and registration open on 23 December 2026 at the Taltola Market branch and on 24 December 2026 at the Riazbag branch, in sha Allah. Please ask the office for the closing date.' },
       { question: 'What is the application fee?', answer: 'No fee or payment information has been published.' },
       { question: 'Will submitting this form complete an application?', answer: 'No. The form reaches the office, and the office will contact you. Admission is confirmed at the branch office.' },
     ],

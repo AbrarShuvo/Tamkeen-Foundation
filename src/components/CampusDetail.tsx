@@ -9,7 +9,7 @@ import PageHero from '@/components/PageHero';
 import PhoneLinks from '@/components/PhoneLinks';
 import { ButtonLink, Container, Eyebrow } from '@/components/brand/ui';
 import { useLanguage } from '@/components/LanguageProvider';
-import { fact, known, pick } from '@/lib/brand-content';
+import { brand, fact, known, pick } from '@/lib/brand-content';
 import { campusPage, pageHeroes } from '@/lib/page-content';
 import type { CampusProfile } from '@/lib/site-data';
 import { withBasePath } from '@/lib/base-path';
@@ -27,7 +27,10 @@ export default function CampusDetail({ campus }: { campus: CampusProfile }) {
   ];
   return (
     <main id="main-content">
-      <PageHero lang={lang} eyebrow={name} title={name} intro={former ? (bn ? `পূর্বনাম: ${former}। ${place}` : `Formerly ${former}. ${place}`) : place} crumbs={[{ href: '/campuses', label: pick(pageHeroes.campuses.eyebrow, lang) }]} />
+      <PageHero lang={lang} eyebrow={name} title={`${pick(brand.name, lang)}, ${name}`} intro={former ? (bn ? `পূর্বনাম: ${former}। ${place}` : `Formerly ${former}. ${place}`) : place} crumbs={[{ href: '/campuses', label: pick(pageHeroes.campuses.eyebrow, lang) }]}>
+        {/* Bangla and English names are always shown together, and the page's HTML is in Bangla. */}
+        {bn ? <p lang="en" className="mt-2 max-w-2xl leading-7 text-white/85">Tamkeen Model Madrasa, {campus.nameEn}, {campus.areaEn}, {campus.cityEn}</p> : null}
+      </PageHero>
       <section className="py-16 sm:py-20">
         <Container className="grid gap-8 lg:grid-cols-2 lg:items-start">
           <div className="rounded-[1.6rem] border border-line bg-white p-7 sm:p-8">

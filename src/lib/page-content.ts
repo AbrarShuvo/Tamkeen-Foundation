@@ -21,8 +21,8 @@ export const pageHeroes: Record<'about' | 'programs' | 'campuses' | 'admission' 
   },
   admission: {
     eyebrow: { bn: 'ভর্তি তথ্য', en: 'Admission' },
-    title: { bn: 'আপনার সন্তানের ভর্তি', en: 'Admitting your child' },
-    intro: { bn: 'ভর্তির নিয়ম, প্রয়োজনীয় কাগজপত্র ও আসন সংক্রান্ত তথ্য জানতে অফিসে যোগাযোগ করুন।', en: 'Contact the office for admission rules, the documents you need and available seats.' },
+    title: { bn: '২০২৭ শিক্ষাবর্ষে আপনার সন্তানের ভর্তি', en: 'Admitting your child for 2027' },
+    intro: { bn: 'খিলগাঁওয়ের তালতলা মার্কেট ও রিয়াজবাগ শাখায় মাদ্রাসা ভর্তি: নূরানী, নাজেরা, হিফজ, আলিয়া ও জেনারেল বিভাগ। নিয়ম, কাগজপত্র ও আসনের তথ্য জানতে অফিসে যোগাযোগ করুন।', en: 'Madrasa admission at our Taltola Market and Riazbag branches in Khilgaon: Nurani, Nazera, Hifz, Alia and General. Contact the office for the rules, the documents you need and available seats.' },
   },
   news: {
     eyebrow: { bn: 'নোটিশ বোর্ড', en: 'Notice board' },

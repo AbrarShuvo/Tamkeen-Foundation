@@ -42,6 +42,8 @@ export const placeholders = {
 // Confirmed by the owner, Dec 17 2026.
 const localizedFacts: Partial<Record<keyof typeof officeFacts, Localized>> = {
   officeHours: { bn: 'সকাল ৮টা – বিকেল ৫টা', en: '8 AM – 5 PM' },
+  // Admission is open for the 2027 session.
+  academicYear: { bn: '২০২৭', en: '2027' },
 };
 
 /** The confirmed value, or null while it is still missing, so the live site can leave it out. */
